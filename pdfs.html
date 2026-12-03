@@ -1,543 +1,469 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <title>PDF Library - R-Verse</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <style>
-    body { font-family: 'Poppins', sans-serif; background: #F5F5F5; }
-    .back-home { z-index: 1000; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PDF Library · R-Verse</title>
+<meta name="description" content="Notes, model sets and question papers for Classes 7–10." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fafaf9; --surface: #ffffff; --text: #18181b; --muted: #71717a;
+    --line: #e7e5e4; --hover: #f4f4f5; --accent: #f59e0b; --accent-ink: #78350f;
+    --science: #10b981; --computer: #6366f1; --general: #f43f5e;
+    --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0c0c0e; --surface: #16161a; --text: #f4f4f5; --muted: #a1a1aa;
+    --line: #27272a; --hover: #1f1f24; --accent-ink: #fde68a;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.4);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-font-smoothing: antialiased; transition: background .2s, color .2s;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: inherit; }
+  svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
+  .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; color: #fff; font-size: 14px; }
+  .brand small { font-weight: 500; color: var(--muted); font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; }
+  .spacer { flex: 1; }
+  .icon-btn { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); transition: background .15s; text-decoration: none; }
+  .icon-btn:hover { background: var(--hover); }
+
+  /* Hero + search */
+  .hero { padding: 40px 0 20px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 6px; letter-spacing: -.03em; }
+  .hero p { margin: 0; color: var(--muted); }
+  .search { position: relative; margin-top: 24px; }
+  .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .search input {
+    width: 100%; height: 52px; padding: 0 56px 0 46px; font: inherit; font-size: 16px;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius);
+    outline: none; box-shadow: var(--shadow); transition: border-color .15s;
+  }
+  .search input:focus { border-color: var(--accent); }
+  .kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; align-items: center; }
+  .chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 14px; border-radius: 99px; font-size: 14px; font-weight: 500; transition: all .15s; display: inline-flex; gap: 6px; align-items: center; }
+  .chip:hover { background: var(--hover); }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .chip .n { font-size: 12px; opacity: .6; }
+  .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
+
+  /* List */
+  .group { margin-bottom: 26px; }
+  .group h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px 4px; font-weight: 600; }
+  .list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .item { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-top: 1px solid var(--line); transition: background .12s; }
+  .item:first-child { border-top: 0; }
+  .item:hover { background: var(--hover); }
+  .ftype { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 10px; font-weight: 700; letter-spacing: .03em; color: #fff; flex-shrink: 0; }
+  .t-science { background: var(--science); } .t-computer { background: var(--computer); } .t-general { background: var(--general); }
+  .info { flex: 1; min-width: 0; cursor: pointer; }
+  .info .title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .info .sub { font-size: 12.5px; color: var(--muted); }
+  .info mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .actions { display: flex; gap: 4px; }
+  .act { width: 34px; height: 34px; border-radius: 9px; border: 0; background: transparent; display: grid; place-items: center; color: var(--muted); text-decoration: none; transition: all .12s; }
+  .act:hover { background: var(--line); color: var(--text); }
+  .act.fav[aria-pressed="true"] { color: var(--accent); }
+  .act.fav[aria-pressed="true"] svg { fill: currentColor; }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+
+  /* Viewer */
+  .viewer { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; background: var(--bg); }
+  .viewer.open { display: flex; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .vbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .vtitle { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vtitle span { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .vbody { flex: 1; position: relative; background: #525659; }
+  .vbody iframe, .vbody img { width: 100%; height: 100%; border: 0; display: block; }
+  .vbody img { object-fit: contain; background: #1a1a1a; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; background: var(--bg); }
+  .fallback .card { max-width: 340px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; text-decoration: none; margin: 4px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Comments */
+  .comments { margin: 36px 0 20px; }
+  .comments h2 { font-size: 18px; margin: 0 0 4px; }
+  .comments .note { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .composer { display: flex; gap: 8px; }
+  .composer textarea { flex: 1; min-height: 46px; resize: vertical; padding: 12px 14px; font: inherit; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); outline: none; }
+  .composer textarea:focus { border-color: var(--accent); }
+  .composer button { align-self: flex-end; height: 46px; padding: 0 20px; border-radius: 12px; border: 0; background: var(--text); color: var(--bg); font-weight: 600; }
+  .comment { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-top: 8px; white-space: pre-wrap; word-wrap: break-word; }
+  .comment time { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 13px; text-align: center; margin-top: 40px; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 99px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: all .25s; z-index: 60; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 560px) {
+    .kbd, .hide-sm { display: none; }
+    .item { padding: 11px 10px; gap: 10px; }
+    .act.dl { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
 </head>
-<body class="d-flex flex-column min-vh-100">
-  <a href="index.html" class="btn btn-warning rounded-circle position-fixed top-3 start-3 back-home shadow">
-    <i class="fas fa-home"></i>
-  </a>
+<body>
 
-  <main class="flex-grow-1 container py-4">
-    <h1 class="text-center mb-4">📂 PDF Library(Experimental)</h1>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
 
-    <!-- Science Notes -->
-    <div class="mb-3">
-      <button class="btn btn-dark w-100 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#scienceCollapse">
-        📁 Science Notes
-      </button>
-      <div class="collapse mt-2" id="scienceCollapse">
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="brand" title="Back to home">
+      <span class="logo"><svg><use href="#i-home"/></svg></span>
+      R-Verse <small>Library · Beta</small>
+    </a>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg><use href="#i-moon"/></svg></button>
+  </div>
+</header>
 
-        
-
-        
-        <ul class="list-group">
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 important for Pre Ble
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/class8Image.jpg')">View</button>
-              <a href="pdfs/class8Image.jpg" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/Class8.pdf')">View</button>
-              <a href="pdfs/Class8.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <ul class="list-group">
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 QuestionSet
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c8sS.pdf')">View</button>
-              <a href="pdfs/c8sS.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-             <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 Unit-8 Electricity and magnetism  
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8U8c.pdf')">View</button>
-              <a href="pdfs/C8U8c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 Unit-7 Energy in Daily Life 
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8U7c.pdf')">View</button>
-              <a href="pdfs/C8U7c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 kathmandu
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8Kats.pdf')">View</button>
-              <a href="pdfs/C8Kats.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 Lalitpur
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8Las.pdf')">View</button>
-              <a href="pdfs/C8Las.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 Nepalgunj
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8Nes.pdf')">View</button>
-              <a href="pdfs/C8Nes.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 set 1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9s1s.pdf')">View</button>
-              <a href="pdfs/c9s1s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-             <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 set 2
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9s2s.pdf')">View</button>
-              <a href="pdfs/c9s2s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 set 3
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9s3s.pdf')">View</button>
-              <a href="pdfs/c9s3s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 5
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9MS5.pdf')">View</button>
-              <a href="pdfs/c9MS5.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 6
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/modelset6.pdf')">View</button>
-              <a href="pdfs/modelset6.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-<li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 7
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/modelset7.pdf')">View</button>
-              <a href="pdfs/modelset7.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 8
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/set8.pdf')">View</button>
-              <a href="pdfs/set8.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 9
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/set9.pdf')">View</button>
-              <a href="pdfs/set9.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 10
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/set10.pdf')">View</button>
-              <a href="pdfs/set10.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Set 5-10 all mcqs 
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/allsetmcq.pdf')">View</button>
-              <a href="pdfs/allsetmcq.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 set numericals
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/setnumericals.pdf')">View</button>
-              <a href="pdfs/setnumericals.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch1s.pdf')">View</button>
-              <a href="pdfs/c9ch1s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter1Remaining
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C9Ch1s1C.pdf')">View</button>
-              <a href="pdfs/C9Ch1s1C.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter7
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch7s.pdf')">View</button>
-              <a href="pdfs/c9ch7s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-         
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter8
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch8s.pdf')">View</button>
-              <a href="pdfs/c9ch8s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-         
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter9
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch9s.pdf')">View</button>
-              <a href="pdfs/c9ch9s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter12
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch12s.pdf')">View</button>
-              <a href="pdfs/c9ch12s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter12 remaining
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch12sR.pdf')">View</button>
-              <a href="pdfs/c9ch12sR.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
- <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter13
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch13s.pdf')">View</button>
-              <a href="pdfs/c9ch13s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter14
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch14s.pdf')">View</button>
-              <a href="pdfs/c9ch14s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter15
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch15s.pdf')">View</button>
-              <a href="pdfs/c9ch15s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 Life process pt-1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Ls.pdf')">View</button>
-              <a href="pdfs/C10Ls.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 Life process pt-2
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Lpt2s.pdf')">View</button>
-              <a href="pdfs/c10Lpt2s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 Bagmati
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Bas.pdf')">View</button>
-              <a href="pdfs/C10Bas.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          
-
-              <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 karnali
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Kas.pdf')">View</button>
-              <a href="pdfs/C10Kas.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-              <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 Lumbini
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Lus.pdf')">View</button>
-              <a href="pdfs/C10Lus.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter2 Terms
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/animalTerms.pdf')">View</button>
-              <a href="pdfs/animalTerms.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-         
- <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter7
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10forceandmotion.pdf')">View</button>
-              <a href="pdfs/c10forceandmotion.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-                   
- <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter9
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch9s.pdf')">View</button>
-              <a href="pdfs/c10ch9s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 pressurePt-1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch8s.pdf')">View</button>
-              <a href="pdfs/c10ch8s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 pressureNumericals
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10pressurenumericals.pdf')">View</button>
-              <a href="pdfs/c10pressurenumericals.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter13
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch13s.pdf')">View</button>
-              <a href="pdfs/c10ch13s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter14
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch14s.pdf')">View</button>
-              <a href="pdfs/c10ch14s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter15
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch15s.pdf')">View</button>
-              <a href="pdfs/c10ch15s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter16
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch16s.pdf')">View</button>
-              <a href="pdfs/c10ch16s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-        
-          
-    
-        </ul>
-      </div>
+<main class="wrap">
+  <section class="hero">
+    <h1>PDF Library</h1>
+    <p>Notes, model sets and question papers for Classes 7–10.</p>
+    <div class="search">
+      <svg><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Search notes, chapters, sets…" autocomplete="off" aria-label="Search" />
+      <span class="kbd">/</span>
     </div>
+  </section>
 
-    <!-- computer notes -->
-    <div class="mb-3">
-      <button class="btn btn-dark w-100 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#programmingCollapse">
-        📁 Computer Notes
-      </button>
-      <div class="collapse mt-2" id="programmingCollapse">
-        <ul class="list-group">
+  <div class="filters" id="subjects" role="group" aria-label="Subject"></div>
+  <div class="filters" id="classes" role="group" aria-label="Class" style="margin-top:0"></div>
+  <div class="meta" id="meta"></div>
 
-             <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 2nd term
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C9CE.pdf')">View</button>
-              <a href="pdfs/C9CE.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch1c.pdf')">View</button>
-              <a href="pdfs/c9ch1c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
+  <div id="results"></div>
 
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter 5
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C9c5c.pdf')">View</button>
-              <a href="pdfs/C9c5c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter 6
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C9c6c.pdf')">View</button>
-              <a href="pdfs/C9c6c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 Computer Set 2nd term
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10CN.pdf')">View</button>
-              <a href="pdfs/C10CN.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 All sets solutions
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Sc.pdf')">View</button>
-              <a href="pdfs/C10Sc.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 All sets QnA only
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10ComputerSets.pdf')">View</button>
-              <a href="pdfs/C10ComputerSets.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 Dry Run table
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10DryRunC.pdf')">View</button>
-              <a href="pdfs/C10DryRunC.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 File Handling codes
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10FileHandling.pdf')">View</button>
-              <a href="pdfs/C10FileHandling.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 chapter 2
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10cch2.pdf')">View</button>
-              <a href="pdfs/c10cch2.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter 3
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch3c.pdf')">View</button>
-              <a href="pdfs/c9ch3c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter4
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch4c.pdf')">View</button>
-              <a href="pdfs/c9ch4c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-        
-        </ul>
-      </div>
+  <section class="comments">
+    <h2>Comments</h2>
+    <p class="note">Comments are saved in this browser only.</p>
+    <div class="composer">
+      <textarea id="commentText" placeholder="Add a comment…" aria-label="Comment"></textarea>
+      <button id="postBtn">Post</button>
     </div>
+    <div id="commentsList"></div>
+  </section>
+</main>
 
+<footer>© <span id="year"></span> R-Verse</footer>
 
+<!-- Viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="vbar">
+    <button class="icon-btn" id="vClose" aria-label="Close (Esc)"><svg><use href="#i-x"/></svg></button>
+    <div class="vtitle" id="vTitle"></div>
+    <button class="icon-btn hide-sm" id="vPrev" aria-label="Previous (←)"><svg><use href="#i-left"/></svg></button>
+    <button class="icon-btn hide-sm" id="vNext" aria-label="Next (→)"><svg><use href="#i-right"/></svg></button>
+    <button class="icon-btn" id="vShare" aria-label="Copy link"><svg><use href="#i-link"/></svg></button>
+    <a class="icon-btn" id="vOpen" target="_blank" rel="noopener" aria-label="Open in new tab"><svg><use href="#i-ext"/></svg></a>
+    <a class="icon-btn" id="vDl" download aria-label="Download"><svg><use href="#i-down"/></svg></a>
+  </div>
+  <div class="vbody" id="vBody"></div>
+</div>
 
+<div class="toast" id="toast"></div>
 
-    <!--class 7 -->
-    <div class="mb-3">
-      <button class="btn btn-dark w-100 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#Class7Collapse">
-        📁 Class 7
-      </button>
-      <div class="collapse mt-2" id="Class7Collapse">
-        <ul class="list-group">
-          
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 7 important questions
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C7imp.pdf')">View</button>
-              <a href="pdfs/C7imp.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-        
-        </ul>
-      </div>
-    </div>
+<script>
+/* ───────────── ADD NEW FILES HERE ─────────────
+   subject: "science" | "computer" | "general"
+   cls: class number                                  */
+const FILES = [
+  // Science — Class 8
+  { title: "Class 8 important for Pre Board", file: "pdfs/class8Image.jpg", subject: "science", cls: 8 },
+  { title: "Class 8", file: "pdfs/Class8.pdf", subject: "science", cls: 8 },
+  { title: "Class 8 Question Set", file: "pdfs/c8sS.pdf", subject: "science", cls: 8 },
+  { title: "Unit 8 · Electricity and Magnetism", file: "pdfs/C8U8c.pdf", subject: "science", cls: 8 },
+  { title: "Unit 7 · Energy in Daily Life", file: "pdfs/C8U7c.pdf", subject: "science", cls: 8 },
+  { title: "Kathmandu Paper", file: "pdfs/C8Kats.pdf", subject: "science", cls: 8 },
+  { title: "Lalitpur Paper", file: "pdfs/C8Las.pdf", subject: "science", cls: 8 },
+  { title: "Nepalgunj Paper", file: "pdfs/C8Nes.pdf", subject: "science", cls: 8 },
+  // Science — Class 9
+  { title: "Set 1", file: "pdfs/c9s1s.pdf", subject: "science", cls: 9 },
+  { title: "Set 2", file: "pdfs/c9s2s.pdf", subject: "science", cls: 9 },
+  { title: "Set 3", file: "pdfs/c9s3s.pdf", subject: "science", cls: 9 },
+  { title: "Model Set 5", file: "pdfs/c9MS5.pdf", subject: "science", cls: 9 },
+  { title: "Model Set 6", file: "pdfs/modelset6.pdf", subject: "science", cls: 9 },
+  { title: "Model Set 7", file: "pdfs/modelset7.pdf", subject: "science", cls: 9 },
+  { title: "Model Set 8", file: "pdfs/set8.pdf", subject: "science", cls: 9 },
+  { title: "Model Set 9", file: "pdfs/set9.pdf", subject: "science", cls: 9 },
+  { title: "Model Set 10", file: "pdfs/set10.pdf", subject: "science", cls: 9 },
+  { title: "Sets 5–10 · All MCQs", file: "pdfs/allsetmcq.pdf", subject: "science", cls: 9 },
+  { title: "Set Numericals", file: "pdfs/setnumericals.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 1", file: "pdfs/c9ch1s.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 1 · Remaining", file: "pdfs/C9Ch1s1C.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 7", file: "pdfs/c9ch7s.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 8", file: "pdfs/c9ch8s.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 9", file: "pdfs/c9ch9s.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 12", file: "pdfs/c9ch12s.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 12 · Remaining", file: "pdfs/c9ch12sR.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 13", file: "pdfs/c9ch13s.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 14", file: "pdfs/c9ch14s.pdf", subject: "science", cls: 9 },
+  { title: "Chapter 15", file: "pdfs/c9ch15s.pdf", subject: "science", cls: 9 },
+  // Science — Class 10
+  { title: "Life Process · Part 1", file: "pdfs/C10Ls.pdf", subject: "science", cls: 10 },
+  { title: "Life Process · Part 2", file: "pdfs/C10Lpt2s.pdf", subject: "science", cls: 10 },
+  { title: "Bagmati Paper", file: "pdfs/C10Bas.pdf", subject: "science", cls: 10 },
+  { title: "Karnali Paper", file: "pdfs/C10Kas.pdf", subject: "science", cls: 10 },
+  { title: "Lumbini Paper", file: "pdfs/C10Lus.pdf", subject: "science", cls: 10 },
+  { title: "Chapter 2 · Terms", file: "pdfs/animalTerms.pdf", subject: "science", cls: 10 },
+  { title: "Chapter 7 · Force and Motion", file: "pdfs/c10forceandmotion.pdf", subject: "science", cls: 10 },
+  { title: "Chapter 8 · Pressure Part 1", file: "pdfs/c10ch8s.pdf", subject: "science", cls: 10 },
+  { title: "Pressure · Numericals", file: "pdfs/c10pressurenumericals.pdf", subject: "science", cls: 10 },
+  { title: "Chapter 9", file: "pdfs/c10ch9s.pdf", subject: "science", cls: 10 },
+  { title: "Chapter 13", file: "pdfs/c10ch13s.pdf", subject: "science", cls: 10 },
+  { title: "Chapter 14", file: "pdfs/c10ch14s.pdf", subject: "science", cls: 10 },
+  { title: "Chapter 15", file: "pdfs/c10ch15s.pdf", subject: "science", cls: 10 },
+  { title: "Chapter 16", file: "pdfs/c10ch16s.pdf", subject: "science", cls: 10 },
+  // Computer
+  { title: "2nd Term", file: "pdfs/C9CE.pdf", subject: "computer", cls: 9 },
+  { title: "Chapter 1", file: "pdfs/c9ch1c.pdf", subject: "computer", cls: 9 },
+  { title: "Chapter 3", file: "pdfs/c9ch3c.pdf", subject: "computer", cls: 9 },
+  { title: "Chapter 4", file: "pdfs/c9ch4c.pdf", subject: "computer", cls: 9 },
+  { title: "Chapter 5", file: "pdfs/C9c5c.pdf", subject: "computer", cls: 9 },
+  { title: "Chapter 6", file: "pdfs/C9c6c.pdf", subject: "computer", cls: 9 },
+  { title: "2nd Term Set", file: "pdfs/C10CN.pdf", subject: "computer", cls: 10 },
+  { title: "All Sets · Solutions", file: "pdfs/C10Sc.pdf", subject: "computer", cls: 10 },
+  { title: "All Sets · Q&A Only", file: "pdfs/C10ComputerSets.pdf", subject: "computer", cls: 10 },
+  { title: "Dry Run Table", file: "pdfs/C10DryRunC.pdf", subject: "computer", cls: 10 },
+  { title: "File Handling Codes", file: "pdfs/C10FileHandling.pdf", subject: "computer", cls: 10 },
+  { title: "Chapter 2", file: "pdfs/c10cch2.pdf", subject: "computer", cls: 10 },
+  // Class 7
+  { title: "Important Questions", file: "pdfs/C7imp.pdf", subject: "general", cls: 7 },
+];
 
-    <!-- PDF Viewer -->
-    <div id="pdfViewerContainer" class="d-none position-relative">
-      <div class="ratio ratio-4x3">
-        <embed id="pdfViewer" type="application/pdf">
-      </div>
-    </div>
+const SUBJECTS = { all: "All", fav: "★ Saved", science: "Science", computer: "Computer", general: "General" };
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
 
-    <!-- Comments Section -->
-    <section class="mt-4">
-      <h5>Comments</h5>
-      <div id="commentsList" class="mb-3"></div>
-      <div class="input-group">
-        <textarea id="commentText" class="form-control" placeholder="Add a comment..." aria-label="Comment"></textarea>
-        <button class="btn btn-primary" type="button" onclick="addComment()">Post</button>
-      </div>
-    </section>
-  </main>
+let state = { q: "", subject: "all", cls: "all" };
+let favs = new Set(store.get("rv-favs", []));
+let visible = [];
+let current = -1;
 
-  <footer class="bg-dark text-light text-center py-3 mt-auto">
-    &copy; <span id="year"></span> R-Verse
-  </footer>
+/* Theme */
+const applyTheme = t => {
+  document.documentElement.dataset.theme = t;
+  $("#themeBtn use").setAttribute("href", t === "dark" ? "#i-sun" : "#i-moon");
+};
+applyTheme(store.get("rv-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("#themeBtn").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(t); store.set("rv-theme", t);
+};
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    function togglePDF(path) {
-      const container = document.getElementById('pdfViewerContainer');
-      const viewer = document.getElementById('pdfViewer');
-      if (!container.classList.contains('d-none') && viewer.src.endsWith(path)) {
-        viewer.src = '';
-        container.classList.add('d-none');
-      } else {
-        viewer.src = path;
-        container.classList.remove('d-none');
-        container.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-    function addComment() {
-      const textEl = document.getElementById('commentText');
-      const text = textEl.value.trim(); if (!text) return;
-      const div = document.createElement('div');
-      div.className = 'border rounded p-2 mb-2 bg-white';
-      div.textContent = text;
-      document.getElementById('commentsList').prepend(div);
-      textEl.value = '';
-    }
-  </script>
+/* Helpers */
+const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isImg = f => /\.(jpe?g|png|webp|gif)$/i.test(f);
+const ext = f => isImg(f) ? "IMG" : "PDF";
+const highlight = (text, q) => {
+  const safe = esc(text);
+  if (!q) return safe;
+  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+  return safe.replace(re, "<mark>$1</mark>");
+};
+const toast = msg => {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800);
+};
+
+/* Filters */
+function renderChips() {
+  const count = s => s === "all" ? FILES.length : s === "fav" ? favs.size : FILES.filter(f => f.subject === s).length;
+  $("#subjects").innerHTML = Object.entries(SUBJECTS)
+    .filter(([k]) => k !== "fav" || favs.size)
+    .map(([k, v]) => `<button class="chip" data-subject="${k}" aria-pressed="${state.subject === k}">${v}<span class="n">${count(k)}</span></button>`).join("");
+  const classes = [...new Set(FILES.map(f => f.cls))].sort((a, b) => a - b);
+  $("#classes").innerHTML = ["all", ...classes]
+    .map(c => `<button class="chip" data-cls="${c}" aria-pressed="${String(state.cls) === String(c)}">${c === "all" ? "All classes" : "Class " + c}</button>`).join("");
+}
+$("#subjects").onclick = e => { const b = e.target.closest("[data-subject]"); if (b) { state.subject = b.dataset.subject; render(); } };
+$("#classes").onclick = e => { const b = e.target.closest("[data-cls]"); if (b) { state.cls = b.dataset.cls; render(); } };
+
+/* List */
+function render() {
+  renderChips();
+  const q = state.q.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  visible = FILES.filter(f => {
+    if (state.subject === "fav" && !favs.has(f.file)) return false;
+    if (!["all", "fav"].includes(state.subject) && f.subject !== state.subject) return false;
+    if (state.cls !== "all" && String(f.cls) !== state.cls) return false;
+    const hay = `${f.title} class ${f.cls} ${SUBJECTS[f.subject]}`.toLowerCase();
+    return words.every(w => hay.includes(w));
+  });
+
+  $("#meta").textContent = `${visible.length} file${visible.length === 1 ? "" : "s"}`;
+  if (!visible.length) {
+    $("#results").innerHTML = `<div class="empty">No files match “${esc(state.q)}”.<br/>Try a different word or clear the filters.</div>`;
+    return;
+  }
+
+  const groups = {};
+  visible.forEach((f, i) => {
+    const key = `Class ${f.cls} · ${SUBJECTS[f.subject]}`;
+    (groups[key] ||= []).push({ ...f, i });
+  });
+  $("#results").innerHTML = Object.entries(groups).map(([name, items]) => `
+    <div class="group"><h2>${name}</h2><div class="list">
+      ${items.map(f => `
+        <div class="item">
+          <div class="ftype t-${f.subject}">${ext(f.file)}</div>
+          <div class="info" data-open="${f.i}" role="button" tabindex="0">
+            <div class="title">${highlight(f.title, words[0] || "")}</div>
+            <div class="sub">Class ${f.cls} · ${SUBJECTS[f.subject]}</div>
+          </div>
+          <div class="actions">
+            <button class="act fav" data-fav="${esc(f.file)}" aria-pressed="${favs.has(f.file)}" aria-label="Save"><svg><use href="#i-star"/></svg></button>
+            <a class="act dl" href="${esc(f.file)}" download aria-label="Download"><svg><use href="#i-down"/></svg></a>
+          </div>
+        </div>`).join("")}
+    </div></div>`).join("");
+}
+
+$("#results").addEventListener("click", e => {
+  const o = e.target.closest("[data-open]");
+  if (o) return openViewer(+o.dataset.open);
+  const fv = e.target.closest("[data-fav]");
+  if (fv) {
+    const k = fv.dataset.fav;
+    favs.has(k) ? favs.delete(k) : favs.add(k);
+    store.set("rv-favs", [...favs]);
+    if (state.subject === "fav" && !favs.size) state.subject = "all";
+    render();
+    toast(favs.has(k) ? "Saved" : "Removed from saved");
+  }
+});
+$("#results").addEventListener("keydown", e => {
+  const o = e.target.closest("[data-open]");
+  if (o && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openViewer(+o.dataset.open); }
+});
+
+let qTimer;
+$("#q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value; render(); }, 80); });
+
+/* Viewer */
+const canEmbedPdf = navigator.pdfViewerEnabled !== false && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+function openViewer(i) {
+  const f = visible[i]; if (!f) return;
+  current = i;
+  $("#vTitle").innerHTML = `${esc(f.title)}<span>Class ${f.cls} · ${SUBJECTS[f.subject]} · ${i + 1} of ${visible.length}</span>`;
+  $("#vOpen").href = f.file;
+  $("#vDl").href = f.file;
+  $("#vPrev").disabled = i === 0;
+  $("#vNext").disabled = i === visible.length - 1;
+
+  const body = $("#vBody");
+  if (isImg(f.file)) {
+    body.innerHTML = `<img src="${esc(f.file)}" alt="${esc(f.title)}">`;
+  } else if (canEmbedPdf) {
+    body.innerHTML = `<iframe src="${esc(f.file)}#view=FitH" title="${esc(f.title)}"></iframe>`;
+  } else {
+    body.innerHTML = `<div class="fallback"><div class="card">
+      <p style="font-weight:600;font-size:18px;margin:0 0 6px">${esc(f.title)}</p>
+      <p style="color:var(--muted);margin:0 0 18px">Your device opens PDFs in its own viewer.</p>
+      <a class="btn primary" href="${esc(f.file)}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Open PDF</a>
+      <a class="btn" href="${esc(f.file)}" download><svg><use href="#i-down"/></svg>Download</a>
+    </div></div>`;
+  }
+  $("#viewer").classList.add("open");
+  document.body.style.overflow = "hidden";
+  history.replaceState(null, "", "#view=" + encodeURIComponent(f.file));
+}
+function closeViewer() {
+  $("#viewer").classList.remove("open");
+  $("#vBody").innerHTML = "";
+  document.body.style.overflow = "";
+  current = -1;
+  history.replaceState(null, "", location.pathname + location.search);
+}
+$("#vClose").onclick = closeViewer;
+$("#vPrev").onclick = () => current > 0 && openViewer(current - 1);
+$("#vNext").onclick = () => current < visible.length - 1 && openViewer(current + 1);
+$("#vShare").onclick = async () => {
+  const url = location.href, f = visible[current];
+  if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    try { await navigator.share({ title: f.title, url }); } catch {}
+  } else {
+    try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch { toast("Couldn't copy link"); }
+  }
+};
+
+/* Keyboard */
+document.addEventListener("keydown", e => {
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if ($("#viewer").classList.contains("open")) {
+    if (e.key === "Escape") closeViewer();
+    if (e.key === "ArrowLeft") $("#vPrev").click();
+    if (e.key === "ArrowRight") $("#vNext").click();
+    return;
+  }
+  if (e.key === "/" && !typing) { e.preventDefault(); $("#q").focus(); }
+  if (e.key === "Escape" && document.activeElement === $("#q")) { $("#q").value = ""; state.q = ""; render(); $("#q").blur(); }
+});
+
+/* Comments (local) */
+let comments = store.get("rv-comments", []);
+function renderComments() {
+  $("#commentsList").innerHTML = comments.map(c =>
+    `<div class="comment"><time>${new Date(c.t).toLocaleString()}</time>${esc(c.text)}</div>`).join("");
+}
+function addComment() {
+  const el = $("#commentText"), text = el.value.trim();
+  if (!text) return;
+  comments.unshift({ text, t: Date.now() });
+  store.set("rv-comments", comments.slice(0, 100));
+  el.value = ""; renderComments();
+}
+$("#postBtn").onclick = addComment;
+$("#commentText").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) addComment(); });
+
+/* Init */
+$("#year").textContent = new Date().getFullYear();
+render();
+renderComments();
+const m = location.hash.match(/^#view=(.+)/);
+if (m) {
+  const file = decodeURIComponent(m[1]);
+  const idx = visible.findIndex(f => f.file === file);
+  if (idx > -1) openViewer(idx);
+}
+</script>
 </body>
 </html>
