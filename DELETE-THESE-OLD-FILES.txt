@@ -1,0 +1,19 @@
+After copying this folder's contents over your repository folder, delete these old files
+(they are leftovers, or were fake and have been replaced):
+
+  s.py
+  my name.txt
+  package.json
+  package-lock.json
+  CHANGELOG.md
+  chess/Index.html          (replaced by chess/index.html; delete the old one FIRST on Windows)
+  chess/arrow.html
+  chess/package.json
+  chess/package-lock.json
+  chess/CHANGELOG.md
+  chess/features/           (whole folder)
+
+Your pdfs/ folder is untouched, so it is not in this zip. Keep it as it is.
+Optional: these images are no longer used by the site and can be deleted:
+  blaster.jpg  chess.png  colorpicker.jpg  pathfinder.jpg  pingpong.png  qrcode.jpg
+  snake.jpg  stopwatch.jpg  wordcounter.jpg  road11.eps  road11.jpg

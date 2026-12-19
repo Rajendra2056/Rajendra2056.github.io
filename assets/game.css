@@ -1,0 +1,2 @@
+.home-pill{position:fixed;top:10px;left:10px;z-index:500;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;min-height:36px;border-radius:999px;background:rgba(15,20,40,.82);color:#fff;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.28)}
+.home-pill:hover,.home-pill:focus-visible{background:#2447d6;outline:2px solid #fff;outline-offset:2px}

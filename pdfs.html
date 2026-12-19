@@ -1,572 +1,68 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <title>PDF Library - R-Verse</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <style>
-    body { font-family: 'Poppins', sans-serif; background: #F5F5F5; }
-    .back-home { z-index: 1000; }
-  </style>
-</head>
-<body class="d-flex flex-column min-vh-100">
-  <a href="index.html" class="btn btn-warning rounded-circle position-fixed top-3 start-3 back-home shadow">
-    <i class="fas fa-home"></i>
-  </a>
-
-  <main class="flex-grow-1 container py-4">
-    <h1 class="text-center mb-4">📂 PDF Library(Experimental)</h1>
-
-    <!-- Science Notes -->
-    <div class="mb-3">
-      <button class="btn btn-dark w-100 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#scienceCollapse">
-        📁 Science Notes
-      </button>
-      <div class="collapse mt-2" id="scienceCollapse">
-
-        
-
-        
-        <ul class="list-group">
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 important for Pre Ble
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/class8Image.jpg')">View</button>
-              <a href="pdfs/class8Image.jpg" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/Class8.pdf')">View</button>
-              <a href="pdfs/Class8.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <ul class="list-group">
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 QuestionSet
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c8sS.pdf')">View</button>
-              <a href="pdfs/c8sS.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-             <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 Unit-8 Electricity and magnetism  
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8U8c.pdf')">View</button>
-              <a href="pdfs/C8U8c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 Unit-7 Energy in Daily Life 
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8U7c.pdf')">View</button>
-              <a href="pdfs/C8U7c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 kathmandu
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8Kats.pdf')">View</button>
-              <a href="pdfs/C8Kats.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 Lalitpur
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8Las.pdf')">View</button>
-              <a href="pdfs/C8Las.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 8 Nepalgunj
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C8Nes.pdf')">View</button>
-              <a href="pdfs/C8Nes.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 set 1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9s1s.pdf')">View</button>
-              <a href="pdfs/c9s1s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-             <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 set 2
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9s2s.pdf')">View</button>
-              <a href="pdfs/c9s2s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 set 3
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9s3s.pdf')">View</button>
-              <a href="pdfs/c9s3s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 5
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9MS5.pdf')">View</button>
-              <a href="pdfs/c9MS5.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 6
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/modelset6.pdf')">View</button>
-              <a href="pdfs/modelset6.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-<li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 7
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/modelset7.pdf')">View</button>
-              <a href="pdfs/modelset7.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 8
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/set8.pdf')">View</button>
-              <a href="pdfs/set8.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 9
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/set9.pdf')">View</button>
-              <a href="pdfs/set9.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Model Set 10
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/set10.pdf')">View</button>
-              <a href="pdfs/set10.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 Set 5-10 all mcqs 
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/allsetmcq.pdf')">View</button>
-              <a href="pdfs/allsetmcq.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 set numericals
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/setnumericals.pdf')">View</button>
-              <a href="pdfs/setnumericals.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch1s.pdf')">View</button>
-              <a href="pdfs/c9ch1s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter1Remaining
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C9Ch1s1C.pdf')">View</button>
-              <a href="pdfs/C9Ch1s1C.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter7
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch7s.pdf')">View</button>
-              <a href="pdfs/c9ch7s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-         
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter8
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch8s.pdf')">View</button>
-              <a href="pdfs/c9ch8s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-         
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter9
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch9s.pdf')">View</button>
-              <a href="pdfs/c9ch9s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter12
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch12s.pdf')">View</button>
-              <a href="pdfs/c9ch12s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter12 remaining
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch12sR.pdf')">View</button>
-              <a href="pdfs/c9ch12sR.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
- <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter13
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch13s.pdf')">View</button>
-              <a href="pdfs/c9ch13s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter14
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch14s.pdf')">View</button>
-              <a href="pdfs/c9ch14s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter15
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch15s.pdf')">View</button>
-              <a href="pdfs/c9ch15s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 Life process pt-1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Ls.pdf')">View</button>
-              <a href="pdfs/C10Ls.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 Life process pt-2
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Lpt2s.pdf')">View</button>
-              <a href="pdfs/c10Lpt2s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 Bagmati
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Bas.pdf')">View</button>
-              <a href="pdfs/C10Bas.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          
-
-              <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 karnali
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Kas.pdf')">View</button>
-              <a href="pdfs/C10Kas.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-              <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 Lumbini
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Lus.pdf')">View</button>
-              <a href="pdfs/C10Lus.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter2 Terms
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/animalTerms.pdf')">View</button>
-              <a href="pdfs/animalTerms.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-         
- <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter7
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10forceandmotion.pdf')">View</button>
-              <a href="pdfs/c10forceandmotion.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-                   
- <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter9
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch9s.pdf')">View</button>
-              <a href="pdfs/c10ch9s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 pressurePt-1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch8s.pdf')">View</button>
-              <a href="pdfs/c10ch8s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 pressureNumericals
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10pressurenumericals.pdf')">View</button>
-              <a href="pdfs/c10pressurenumericals.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter13
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch13s.pdf')">View</button>
-              <a href="pdfs/c10ch13s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter14
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch14s.pdf')">View</button>
-              <a href="pdfs/c10ch14s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter15
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch15s.pdf')">View</button>
-              <a href="pdfs/c10ch15s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class10 chapter16
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10ch16s.pdf')">View</button>
-              <a href="pdfs/c10ch16s.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-        
-          
-    
-        </ul>
-      </div>
-    </div>
-
-    <!-- computer notes -->
-    <div class="mb-3">
-      <button class="btn btn-dark w-100 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#programmingCollapse">
-        📁 Computer Notes
-      </button>
-      <div class="collapse mt-2" id="programmingCollapse">
-        <ul class="list-group">
-
-             <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 2nd term
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C9CE.pdf')">View</button>
-              <a href="pdfs/C9CE.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter1
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch1c.pdf')">View</button>
-              <a href="pdfs/c9ch1c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter 5
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C9c5c.pdf')">View</button>
-              <a href="pdfs/C9c5c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter 6
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C9c6c.pdf')">View</button>
-              <a href="pdfs/C9c6c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
- <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 Computer Networking.
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10CNC1.pdf')">View</button>
-              <a href="pdfs/C10CNC1.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 Computer Python.
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10PN.pdf')">View</button>
-              <a href="pdfs/C10PN.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 Computer Python Important Questions.
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10PI.pdf')">View</button>
-              <a href="pdfs/C10PI.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-
-
-
-
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 Computer Set 2nd term
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10CN.pdf')">View</button>
-              <a href="pdfs/C10CN.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 All sets solutions
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10Sc.pdf')">View</button>
-              <a href="pdfs/C10Sc.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 All sets QnA only
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10ComputerSets.pdf')">View</button>
-              <a href="pdfs/C10ComputerSets.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 Dry Run table
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10DryRunC.pdf')">View</button>
-              <a href="pdfs/C10DryRunC.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 File Handling codes
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C10FileHandling.pdf')">View</button>
-              <a href="pdfs/C10FileHandling.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 10 chapter 2
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c10cch2.pdf')">View</button>
-              <a href="pdfs/c10cch2.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter 3
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch3c.pdf')">View</button>
-              <a href="pdfs/c9ch3c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 9 chapter4
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/c9ch4c.pdf')">View</button>
-              <a href="pdfs/c9ch4c.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-        
-        </ul>
-      </div>
-    </div>
-
-
-
-
-    <!--class 7 -->
-    <div class="mb-3">
-      <button class="btn btn-dark w-100 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#Class7Collapse">
-        📁 Class 7
-      </button>
-      <div class="collapse mt-2" id="Class7Collapse">
-        <ul class="list-group">
-          
-           <li class="list-group-item d-flex justify-content-between align-items-center">
-            Class 7 important questions
-            <span>
-              <button class="btn btn-outline-secondary btn-sm me-1" onclick="togglePDF('pdfs/C7imp.pdf')">View</button>
-              <a href="pdfs/C7imp.pdf" download class="btn btn-outline-primary btn-sm">Download</a>
-            </span>
-          </li>
-        
-        </ul>
-      </div>
-    </div>
-
-    <!-- PDF Viewer -->
-    <div id="pdfViewerContainer" class="d-none position-relative">
-      <div class="ratio ratio-4x3">
-        <embed id="pdfViewer" type="application/pdf">
-      </div>
-    </div>
-
-    <!-- Comments Section -->
-    <section class="mt-4">
-      <h5>Comments</h5>
-      <div id="commentsList" class="mb-3"></div>
-      <div class="input-group">
-        <textarea id="commentText" class="form-control" placeholder="Add a comment..." aria-label="Comment"></textarea>
-        <button class="btn btn-primary" type="button" onclick="addComment()">Post</button>
-      </div>
-    </section>
-  </main>
-
-  <footer class="bg-dark text-light text-center py-3 mt-auto">
-    &copy; <span id="year"></span> R-Verse
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes library · R-Verse</title>
+  <meta name="description" content="Search and download Class 7 to 10 science and computer notes, model question sets and numericals as PDFs.">
+  <meta name="theme-color" content="#2447d6">
+  <script>try{var t=localStorage.getItem('rv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMCLT1ZWS7"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    function togglePDF(path) {
-      const container = document.getElementById('pdfViewerContainer');
-      const viewer = document.getElementById('pdfViewer');
-      if (!container.classList.contains('d-none') && viewer.src.endsWith(path)) {
-        viewer.src = '';
-        container.classList.add('d-none');
-      } else {
-        viewer.src = path;
-        container.classList.remove('d-none');
-        container.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-    function addComment() {
-      const textEl = document.getElementById('commentText');
-      const text = textEl.value.trim(); if (!text) return;
-      const div = document.createElement('div');
-      div.className = 'border rounded p-2 mb-2 bg-white';
-      div.textContent = text;
-      document.getElementById('commentsList').prepend(div);
-      textEl.value = '';
-    }
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMCLT1ZWS7');
   </script>
+  
+  <link rel="icon" href="R.ico" sizes="any">
+  <link rel="icon" href="R.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="R-Verse home"><span class="brand-mark" aria-hidden="true">R</span>R-Verse</a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="pdfs.html" aria-current="page">Notes</a><a href="tools.html">Tools</a><a href="games.html">Games</a><a href="donate.html">Support</a></nav>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <div class="page-head">
+    <h1>Notes</h1>
+    <p>Find a chapter, a question set or a numericals sheet. Open it in a new tab, or download it to read offline.</p>
+  </div>
+  <div class="toolbar">
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="visually-hidden" for="q">Search notes</label>
+      <input id="q" type="search" placeholder="Search by title, class or subject" autocomplete="off">
+    </div>
+    <div class="filters">
+      <div class="filter-group" role="group" aria-label="Class"><span>Class</span><button class="chip" type="button" data-filter="cls" data-value="" aria-pressed="false">All<span class="n"></span></button><button class="chip" type="button" data-filter="cls" data-value="7" aria-pressed="false">7<span class="n"></span></button><button class="chip" type="button" data-filter="cls" data-value="8" aria-pressed="false">8<span class="n"></span></button><button class="chip" type="button" data-filter="cls" data-value="9" aria-pressed="false">9<span class="n"></span></button><button class="chip" type="button" data-filter="cls" data-value="10" aria-pressed="false">10<span class="n"></span></button></div>
+      <div class="filter-group" role="group" aria-label="Subject"><span>Subject</span><button class="chip" type="button" data-filter="subject" data-value="" aria-pressed="false">All<span class="n"></span></button><button class="chip" type="button" data-filter="subject" data-value="Science" aria-pressed="false">Science<span class="n"></span></button><button class="chip" type="button" data-filter="subject" data-value="Computer" aria-pressed="false">Computer<span class="n"></span></button></div>
+      <div class="filter-group"><label class="visually-hidden" for="kind">Type</label><select id="kind"><option value="">All types</option></select>
+        <label class="visually-hidden" for="sort">Sort by</label><select id="sort"><option value="new">Newest first</option><option value="class">Class, then title</option><option value="title">Title A to Z</option></select></div>
+    </div>
+  </div>
+  <div class="count-line"><span id="count" aria-live="polite">Loading notes…</span><button type="button" id="clear" hidden>Clear filters</button></div>
+  <ul class="notes" id="notes"><li class="empty">Loading…</li></ul>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; <span id="year">2026</span> R-Verse. Notes and tools by Rajendra.</div>
+    <nav aria-label="Footer"><a href="pdfs.html">Notes</a><a href="tools.html">Tools</a><a href="games.html">Games</a><a href="donate.html">Support</a><a href="https://github.com/Rajendra2056/Rajendra2056.github.io">Source on GitHub</a></nav>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/notes.js"></script>
 </body>
 </html>

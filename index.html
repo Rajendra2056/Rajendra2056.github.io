@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1462908849727469" crossorigin="anonymous"></script>
-  <!-- Google tag (gtag.js) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R-Verse: free science and computer notes for Class 7 to 10</title>
+  <meta name="description" content="Free PDF notes for Class 7 to 10 science and computer, with model question sets and numericals. Plus small study tools and games.">
+  <meta name="theme-color" content="#2447d6">
+  <script>try{var t=localStorage.getItem('rv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMCLT1ZWS7"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -12,462 +14,64 @@
     gtag('js', new Date());
     gtag('config', 'G-CMCLT1ZWS7');
   </script>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-  <!-- FontAwesome CDN -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
-  <link rel="icon" href="R.ico" type="image/x-icon" />
-  <title>R-Verse</title>
-
-  <style>
-    /* Global Styles */
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: #F5F5F5; /* Ivory White */
-      color: #1A2238; /* Deep Sapphire Blue */
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    
-    /* Navbar Styling */
-    .navbar {
-      background-color: #273A5D; /* Midnight Navy */
-      transition: all 0.3s ease;
-    }
-    .navbar-toggler {
-      display: block !important;
-      border: none;
-    }
-    .navbar-brand, .nav-link {
-      color: #F5F5F5 !important;
-      font-family: 'Poppins', sans-serif;
-    }
-    .navbar-toggler-icon {
-      background-color: #F5F5F5;
-    }
-    .btn-donate {
-      background-color: #C4A484;
-      border: none;
-      color: #F5F5F5;
-      font-weight: bold;
-      margin-left: 15px;
-      transition: background-color 0.3s ease;
-    }
-    .btn-donate:hover {
-      background-color: #b38d78;
-    }
-
-    /* Sidebar Styling */
-    .sidebar {
-      background-color: #34495e;
-      color: #F5F5F5;
-      width: 250px;
-      position: fixed;
-      top: 0;
-      left: -250px;
-      height: 100%;
-      padding-top: 20px;
-      transition: all 0.3s ease;
-      z-index: 1050;
-    }
-    .sidebar.show {
-      left: 0;
-    }
-    .sidebar a {
-      color: #F5F5F5;
-      text-decoration: none;
-      padding: 10px 15px;
-      display: block;
-      border-bottom: 1px solid #2c3e50;
-      font-family: 'Poppins', sans-serif;
-      transition: background-color 0.3s ease;
-    }
-    .sidebar a:hover {
-      background-color: #C4A484; /* Rich Gold */
-    }
-    .sidebar-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: 100%;
-      background: rgba(0, 0, 0, 0.4);
-      visibility: hidden;
-      opacity: 0;
-      transition: opacity 0.3s ease, visibility 0.3s;
-      z-index: 1040;
-    }
-    .sidebar-overlay.show {
-      visibility: visible;
-      opacity: 1;
-    }
-
-    /* Main Content Styling */
-    .content {
-      flex: 1;
-      margin-left: 0;
-      padding: 30px;
-      transition: margin-left 0.3s ease;
-    }
-    .content.show {
-      margin-left: 250px;
-    }
-    
-    /* Header Section */
-    .header-section {
-      background: linear-gradient(135deg, #1A2238 0%, #273A5D 100%);
-      color: #F5F5F5;
-      padding: 60px 20px;
-      text-align: center;
-      border-radius: 8px;
-      margin-bottom: 30px;
-    }
-
-    /* Card Styling */
-    .card {
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      background-color: #F5F5F5;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .card-img-top {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 10px 10px 0 0;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    }
-    .card-body {
-      text-align: center;
-    }
-    .card-title {
-      color: #1A2238;
-    }
-
-    /* Button Styling */
-    .btn-primary {
-      background-color: #C4A484;
-      border: none;
-      padding: 10px 20px;
-      width: 100%;
-      text-transform: uppercase;
-      font-weight: bold;
-      transition: background-color 0.3s ease;
-    }
-    .btn-primary:hover {
-      background-color: #1d7ab9;
-    }
-
-    /* Beautiful Footer Styling */
-    footer {
-      background-color: #273A5D;
-      color: #F5F5F5;
-      padding: 40px 0;
-      font-family: 'Poppins', sans-serif;
-    }
-    footer a {
-      color: #F5F5F5;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-    footer a:hover {
-      color: #C4A484;
-    }
-    footer .social-icons a {
-      font-size: 1.2rem;
-      margin-right: 15px;
-      color: #F5F5F5;
-      transition: color 0.3s ease;
-    }
-    footer .social-icons a:hover {
-      color: #C4A484;
-    }
-    footer hr {
-      border-top: 1px solid rgba(245, 245, 245, 0.3);
-    }
-    footer .footer-bottom {
-      padding-top: 20px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    /* Container spacing for main content */
-    .container-fluid {
-      margin-top: 100px;
-    }
-  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1462908849727469" crossorigin="anonymous"></script>
+  <link rel="icon" href="R.ico" sizes="any">
+  <link rel="icon" href="R.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  
 </head>
 <body>
-  <!-- Sidebar Overlay -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-  
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container-fluid">
-      <button class="navbar-toggler" type="button" id="toggleSidebar" aria-label="Toggle Sidebar">
-        <i class="fas fa-bars"></i>
-      </button>
-      <a class="navbar-brand" href="#">Game & App Store</a>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="#">Games</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Apps</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="Notes.html">Mbs Notes</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pdfs.html">School notes</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="donate.html">Donate</a>
-          </li>
-          
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Sidebar -->
-  <div class="sidebar" id="sidebar">
-    <div class="logo-section" style="margin: 20px;">
-      <h3>R-Verse</h3>
-    </div>
-    <ul class="nav flex-column">
-      <li class="nav-item">
-        <a class="nav-link" href="#">🏠 Home</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#">🎮 Games</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#">📱 Apps</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="pdfs.html">PDFs</a>
-      </li>
-      
-    </ul>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="R-Verse home"><span class="brand-mark" aria-hidden="true">R</span>R-Verse</a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="pdfs.html">Notes</a><a href="tools.html">Tools</a><a href="games.html">Games</a><a href="donate.html">Support</a></nav>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+</header>
+<main id="main">
 
-  <!-- Notice Section -->
-<div class="container mt-4">
-  <div class="card border-0">
-    <div class="card-body p-0">
-      <div class="alert alert-info rounded-0 mb-0" role="alert">
-        <h5 class="alert-heading mb-1">📢 Notice</h5>
-        <p class="mb-0">
-          Class 9 QuestionSet has been added!
-        </p>
-        <p class="mb-0">
-          Mcqs of set 5-10 are added in the end of the list.
-          numericals has been added.
-        
-        </p>
-      </div>
-    </div>
+<section class="hero">
+  <div class="wrap">
+    <h1>Science and computer notes for Class 7 to 10</h1>
+    <p class="lede">Free PDFs for school students in Nepal: chapter notes, model question sets, numericals and important questions.</p>
+    <form class="finder" action="pdfs.html" method="get" role="search">
+      <label class="visually-hidden" for="home-q">Search notes</label>
+      <input id="home-q" name="q" type="search" placeholder="Search, e.g. “pressure” or “python”" autocomplete="off">
+      <button class="btn" type="submit">Search notes</button>
+    </form>
+    <div class="class-row"><a href="pdfs.html?class=7">Class 7 <small data-class-count="7">1 notes</small></a><a href="pdfs.html?class=8">Class 8 <small data-class-count="8">8 notes</small></a><a href="pdfs.html?class=9">Class 9 <small data-class-count="9">27 notes</small></a><a href="pdfs.html?class=10">Class 10 <small data-class-count="10">23 notes</small></a></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section">
+    <div class="section-head"><h2>Recently added</h2><a href="pdfs.html">See all 59 notes</a></div>
+    <ul class="list recent" id="recent"><li><a class="row" href="pdfs.html?class=10&amp;subject=Computer"><span><span class="t">Python notes</span><span class="d">Class 10 Computer · chapter notes</span></span><span class="badge">19 Dec 2026</span></a></li><li><a class="row" href="pdfs.html?class=10&amp;subject=Computer"><span><span class="t">Python important questions</span><span class="d">Class 10 Computer · important questions</span></span><span class="badge">19 Dec 2026</span></a></li><li><a class="row" href="pdfs.html?class=10&amp;subject=Computer"><span><span class="t">Computer networking</span><span class="d">Class 10 Computer · chapter notes</span></span><span class="badge">19 Dec 2026</span></a></li><li><a class="row" href="pdfs.html?class=10&amp;subject=Computer"><span><span class="t">Second terminal exam set</span><span class="d">Class 10 Computer · question sets</span></span><span class="badge">3 Dec 2026</span></a></li><li><a class="row" href="pdfs.html?class=9&amp;subject=Computer"><span><span class="t">Second terminal exam notes</span><span class="d">Class 9 Computer · chapter notes</span></span><span class="badge">2 Dec 2026</span></a></li><li><a class="row" href="pdfs.html?class=7&amp;subject=Science"><span><span class="t">Important questions</span><span class="d">Class 7 Science · important questions</span></span><span class="badge">2 Aug 2026</span></a></li></ul>
+  </section>
+
+  <div class="section two-col">
+    <section>
+      <div class="section-head"><h2>Tools</h2><p>Free, no sign-up</p></div>
+      <ul class="list"><li><a class="row" href="qrcodegenerator.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg></span><span><span class="t">QR code generator</span><span class="d">Turn a link or text into a QR code, then save it as a PNG or SVG.</span></span><span class="go">Open</span></a></li><li><a class="row" href="stopwatch.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg></span><span><span class="t">Stopwatch</span><span class="d">Start, pause and record laps, down to a hundredth of a second.</span></span><span class="go">Open</span></a></li><li><a class="row" href="wordcounter.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg></span><span><span class="t">Word counter</span><span class="d">Count words, characters, sentences and reading time as you type.</span></span><span class="go">Open</span></a></li><li><a class="row" href="colorpicker.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.5 5 6.5 7.8 6.5 10.5a6.5 6.5 0 0 1-13 0C5.5 10.8 7.5 8 12 3z"/></svg></span><span><span class="t">Color picker</span><span class="d">Pick a colour, copy it as HEX, RGB or HSL, and check text contrast.</span></span><span class="go">Open</span></a></li><li><a class="row" href="BinaryCalculator.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="7" rx="3"/><path d="M15 4v7M13 6l2-2M12 20h4M14 14v6l-1.5-1"/><path d="M5 15v5"/></svg></span><span><span class="t">Binary calculator</span><span class="d">Add, subtract, multiply and divide binary numbers, with the working shown.</span></span><span class="go">Open</span></a></li></ul>
+    </section>
+    <section>
+      <div class="section-head"><h2>Games</h2><p>For a break between chapters</p></div>
+      <ul class="list"><li><a class="row" href="snake.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h9a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/><path d="m15 3 3 3-3 3"/></svg></span><span><span class="t">Snake</span><span class="d">Eat, grow, and stay off the walls and your own tail. Arrow keys or swipe.</span></span><span class="go">Play</span></a></li><li><a class="row" href="pingpong.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M20 6v12"/><circle cx="12" cy="12" r="2"/></svg></span><span><span class="t">Ping pong</span><span class="d">Keep the ball in play with your paddle and catch the power-ups. Arrow keys or drag.</span></span><span class="go">Play</span></a></li><li><a class="row" href="arrow.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span><span class="t">Ball blaster</span><span class="d">A 2D shooter: clear the enemies, build combos and use your skill. Keyboard and mouse, or touch.</span></span><span class="go">Play</span></a></li><li><a class="row" href="pathfinder.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></span><span><span class="t">Path finder</span><span class="d">Collect the keys and reach the treasure through the fog before time runs out.</span></span><span class="go">Play</span></a></li><li><a class="row" href="chess/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="3"/><path d="M9.5 10c0 3-1.5 4-2.5 7h10c-1-3-2.5-4-2.5-7M5.5 21h13"/></svg></span><span><span class="t">Chess</span><span class="d">Play a friend on one screen, or play the computer at three levels.</span></span><span class="go">Play</span></a></li></ul>
+    </section>
   </div>
 </div>
 
-
-
-  <!-- Main Content -->
-  <div class="content" id="content">
-    <section class="header-section">
-      <h1>Discover the Best Games & Apps</h1>
-      <p>Explore endless entertainment at your fingertips.</p>
-    </section>
-
-    <section class="container py-5">
-      <h2 class="mb-4">Top Games</h2>
-      <div class="row g-4">
-        <div class="col-md-3">
-          <div class="card">
-            <img src="pingpong.png" class="card-img-top" alt="Ping Pong Game">
-            <div class="card-body">
-              <h5 class="card-title">Ping Pong</h5>
-              <a href="pingpong.html">
-                <button class="btn btn-primary">Play</button>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card">
-            <img src="snake.jpg" class="card-img-top" alt="Snake Game">
-            <div class="card-body">
-              <h5 class="card-title">Snake</h5>
-              <a href="snake.html">
-                <button class="btn btn-primary">Play</button>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card">
-            <img src="blaster.jpg" class="card-img-top" alt="Ball Blaster Game">
-            <div class="card-body">
-              <h5 class="card-title">Ball Blaster</h5>
-              <a href="arrow.html">
-                <button class="btn btn-primary">Play</button>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card">
-            <img src="pathfinder.jpg" class="card-img-top" alt="Path Finder Game">
-            <div class="card-body">
-              <h5 class="card-title">Path Finder</h5>
-              <a href="pathfinder.html">
-                <button class="btn btn-primary">Play</button>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container py-5">
-      <h2 class="mb-4">Top Apps</h2>
-      <div class="row g-4">
-        <div class="col-md-3">
-          <div class="card">
-            <img src="qrcode.jpg" class="card-img-top" alt="QR Code Generator">
-            <div class="card-body">
-              <h5 class="card-title">QR Code Generator</h5>
-              <a href="qrcodegenerator.html">
-                <button class="btn btn-primary">Open</button>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card">
-            <img src="stopwatch.jpg" class="card-img-top" alt="Stopwatch">
-            <div class="card-body">
-              <h5 class="card-title">Stop Watch</h5>
-              <a href="stopwatch.html">
-                <button class="btn btn-primary">Open</button>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card">
-            <img src="wordcounter.jpg" class="card-img-top" alt="Word Counter">
-            <div class="card-body">
-              <h5 class="card-title">Count Words</h5>
-              <a href="wordcounter.html">
-                <button class="btn btn-primary">Open</button>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card">
-            <img src="colorpicker.jpg" class="card-img-top" alt="Color Picker">
-            <div class="card-body">
-              <h5 class="card-title">Color Picker</h5>
-              <a href="colorpicker.html">
-                <button class="btn btn-primary">Open</button>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-<footer class="bg-dark text-light py-5">
-  <div class="container">
-    <div class="row text-center text-md-start">
-      <!-- About Section -->
-      <div class="col-md-4 mb-4">
-        <h5 class="mb-3">About R-Verse</h5>
-        <p class="mb-0">
-          Your go-to destination for the best games & apps. Discover endless entertainment and innovative tools right at your fingertips.
-        </p>
-      </div>
-      <!-- Quick Links -->
-      <div class="col-md-4 mb-4">
-        <h5 class="mb-3">Quick Links</h5>
-        <ul class="list-unstyled">
-          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Home</a></li>
-          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Games</a></li>
-          <li class="mb-2"><a href="#" class="text-light text-decoration-none">Apps</a></li>
-          <li class="mb-2"><a href="pdfs.html" class="text-light text-decoration-none">School Notes</a></li>
-          <li class="mb-2"><a href="donate.html" class="text-light text-decoration-none">Donate</a></li>
-        </ul>
-      </div>
-      <!-- Follow Us -->
-      <div class="col-md-4 mb-4">
-        <h5 class="mb-3">Follow Us</h5>
-        <div class="d-flex justify-content-center justify-content-md-start">
-          <a href="#" class="text-light me-3" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" class="text-light me-3" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-          <a href="#" class="text-light me-3" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" class="text-light" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        </div>
-      </div>
-    </div>
-    <!-- Divider -->
-    <hr class="border-light my-4">
-    <!-- Footer Bottom -->
-    <div class="text-center">
-      <small>&copy; <span id="year"></span> R-Verse. All Rights Reserved.</small>
-    </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; <span id="year">2026</span> R-Verse. Notes and tools by Rajendra.</div>
+    <nav aria-label="Footer"><a href="pdfs.html">Notes</a><a href="tools.html">Tools</a><a href="games.html">Games</a><a href="donate.html">Support</a><a href="https://github.com/Rajendra2056/Rajendra2056.github.io">Source on GitHub</a></nav>
   </div>
 </footer>
+<script src="assets/site.js"></script>
 
-<!-- JavaScript to update the year dynamically -->
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
-  
-  <!-- Optional JavaScript to update the year dynamically -->
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-  
-
-  <!-- Bootstrap JS and Popper.js -->
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Sidebar Toggle Script
-    const toggleSidebar = document.getElementById('toggleSidebar');
-    const sidebar = document.getElementById('sidebar');
-    const content = document.getElementById('content');
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
-
-    toggleSidebar.addEventListener('click', function () {
-      sidebar.classList.toggle('show');
-      content.classList.toggle('show');
-      sidebarOverlay.classList.toggle('show');
-    });
-
-    // Hide sidebar if overlay is clicked
-    sidebarOverlay.addEventListener('click', function () {
-      sidebar.classList.remove('show');
-      content.classList.remove('show');
-      sidebarOverlay.classList.remove('show');
-    });
-
-    // Dynamically update the year in the footer
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>

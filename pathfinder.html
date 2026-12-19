@@ -12,38 +12,63 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treasure Hunt with Fog</title>
+    <title>Path finder · R-Verse</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
+            gap: 10px;
             height: 100vh;
             margin: 0;
+            padding: 44px 10px 10px;
+            box-sizing: border-box;
             background: #222;
             color: #fff;
             overflow: hidden;
         }
         canvas {
+            width: min(94vw, 58vh);
+            height: auto;
             border: 2px solid #fff;
             background: #444;
+            touch-action: none;
         }
-        #game-info {
-            position: absolute;
-            top: 20px;
-            text-align: center;
-            font-size: 20px;
-        }
+        #game-info { text-align: center; font-size: 16px; line-height: 1.4; }
+        #game-info p { margin: 0; }
+        #game-info .legend { font-size: 13px; opacity: .85; margin-top: 4px; }
+        #dpad { display: none; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 58px); gap: 6px; }
+        #dpad button { font-size: 22px; border-radius: 12px; border: 2px solid #fff; background: #333; color: #fff; touch-action: manipulation; }
+        #dpad button:active { background: #2447d6; }
+        #dpad .up { grid-column: 2; grid-row: 1; } #dpad .left { grid-column: 1; grid-row: 2; }
+        #dpad .down { grid-column: 2; grid-row: 2; } #dpad .right { grid-column: 3; grid-row: 2; }
+        @media (pointer: coarse) { #dpad { display: grid; } canvas { width: min(94vw, 50vh); } }
+        #msg { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0,0,0,.72); z-index: 400; }
+        #msg.show { display: grid; }
+        #msg div { background: #1c2340; border: 2px solid #fff; border-radius: 14px; padding: 24px 28px; text-align: center; max-width: 320px; }
+        #msg h2 { margin: 0 0 8px; } #msg p { margin: 0 0 16px; }
+        #msg button { font-size: 18px; padding: 10px 22px; border-radius: 10px; border: 0; background: #2447d6; color: #fff; cursor: pointer; }
     </style>
+    <link rel="stylesheet" href="assets/game.css">
 </head>
 <body>
+    <a class="home-pill" href="index.html" aria-label="Back to R-Verse home">&larr; R-Verse</a>
     <div id="game-info">
         <p id="level">Level: 1</p>
         <p id="keys">Keys Collected: 0/2</p>
         <p id="timer">Time Left: 30</p>
+        <p id="hint" class="legend">Collect both gold keys, avoid the red squares, then reach the green square in the bottom-right corner. Arrow keys or the buttons below.</p>
     </div>
     <canvas id="gameCanvas" width="600" height="600"></canvas>
+    <div id="dpad" aria-label="Move">
+        <button class="up" data-dx="0" data-dy="-1" aria-label="Up">&#9650;</button>
+        <button class="left" data-dx="-1" data-dy="0" aria-label="Left">&#9664;</button>
+        <button class="down" data-dx="0" data-dy="1" aria-label="Down">&#9660;</button>
+        <button class="right" data-dx="1" data-dy="0" aria-label="Right">&#9654;</button>
+    </div>
+    <div id="msg" role="dialog" aria-modal="true"><div><h2 id="msgTitle"></h2><p id="msgText"></p><button id="msgBtn" type="button"></button></div></div>
 
     <script>
         const canvas = document.getElementById("gameCanvas");
@@ -61,6 +86,7 @@
         let level = 1;
         let timeLeft = 30;
         let gameInterval;
+        let locked = false; // true while a message is on screen
 
         // Initialize game
         function initGame() {
@@ -84,7 +110,12 @@
             }
 
             fog[player.y][player.x] = false;
+            locked = false;
+            document.getElementById("level").innerText = `Level: ${level}`;
+            document.getElementById("keys").innerText = `Keys Collected: 0/2`;
+            document.getElementById("timer").innerText = `Time Left: ${timeLeft}`;
             drawGame();
+            clearInterval(gameInterval);
             gameInterval = setInterval(updateTimer, 1000);
         }
 
@@ -172,15 +203,21 @@
         }
 
         // Handle player movement
-        document.addEventListener("keydown", e => {
-            let { x, y } = player;
-
-            if (e.key === "ArrowUp" && y > 0) y--;
-            if (e.key === "ArrowDown" && y < gridSize - 1) y++;
-            if (e.key === "ArrowLeft" && x > 0) x--;
-            if (e.key === "ArrowRight" && x < gridSize - 1) x++;
-
+        function step(dx, dy) {
+            if (locked) return;
+            const x = Math.min(gridSize - 1, Math.max(0, player.x + dx));
+            const y = Math.min(gridSize - 1, Math.max(0, player.y + dy));
             if (x !== player.x || y !== player.y) movePlayer(x, y);
+        }
+        document.addEventListener("keydown", e => {
+            const map = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
+            const m = map[e.key];
+            if (!m) return;
+            e.preventDefault();
+            step(m[0], m[1]);
+        });
+        document.querySelectorAll("#dpad button").forEach(b => {
+            b.addEventListener("click", () => step(+b.dataset.dx, +b.dataset.dy));
         });
 
         // Move player
@@ -206,18 +243,30 @@
             }
 
             // Check for treasure
-            if (x === treasure.x && y === treasure.y && collectedKeys === 2) {
-                gameOver(true);
-                return;
+            if (x === treasure.x && y === treasure.y) {
+                if (collectedKeys === 2) { gameOver(true); return; }
+                document.getElementById("hint").innerText = "You found the treasure, but you need both keys first.";
             }
         }
 
         // End game
         function gameOver(won) {
             clearInterval(gameInterval);
-            alert(won ? "You Win!" : "Game Over");
-            if (won) level++;
-            initGame();
+            locked = true;
+            const traps_hit = !won && timeLeft > 0;
+            document.getElementById("msgTitle").innerText = won ? "You win!" : "Game over";
+            document.getElementById("msgText").innerText = won
+                ? `Level ${level} cleared. The next level has more traps.`
+                : (traps_hit ? "You stepped on a trap." : "Time ran out.");
+            const btn = document.getElementById("msgBtn");
+            btn.innerText = won ? "Next level" : "Try again";
+            document.getElementById("msg").classList.add("show");
+            btn.focus();
+            btn.onclick = () => {
+                document.getElementById("msg").classList.remove("show");
+                if (won) level++;
+                initGame();
+            };
         }
 
         // Start game

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess · R-Verse</title>
+  <meta name="description" content="Play chess in your browser against a friend or against the computer at three levels.">
+  <meta name="theme-color" content="#2447d6">
+  <script>try{var t=localStorage.getItem('rv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMCLT1ZWS7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMCLT1ZWS7');
+  </script>
+  
+  <link rel="icon" href="../R.ico" sizes="any">
+  <link rel="icon" href="../R.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="css/chessboard-1.0.0.min.css"><style>
+  .chess-layout { display: grid; grid-template-columns: minmax(280px, 560px) 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 860px) { .chess-layout { grid-template-columns: 1fr; } }
+  #board { width: 100%; touch-action: none; user-select: none; }
+  .white-1e1d7 { background-color: #eaeefb; color: #4b5b91; }
+  .black-3c85d { background-color: #7d92cf; color: #eaeefb; }
+  .square-55d63.last { box-shadow: inset 0 0 0 100px rgba(255, 224, 102, .55); }
+  .square-55d63.hint { background-image: radial-gradient(circle, rgba(22,32,58,.38) 0 22%, transparent 24%); }
+  .square-55d63.check { box-shadow: inset 0 0 0 100px rgba(217, 58, 48, .55); }
+  .status { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; min-height: 2.4em; margin-bottom: 12px; }
+  .settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .moves { margin-top: 16px; border-top: 1px solid var(--rule); max-height: 280px; overflow: auto; display: grid; grid-template-columns: 40px 1fr 1fr; font-variant-numeric: tabular-nums; }
+  .moves span { padding: 6px 4px; border-bottom: 1px solid var(--rule-soft); }
+  .moves .n { color: var(--muted); }
+  .moves .empty-note { grid-column: 1 / -1; color: var(--muted); border: 0; padding: 14px 4px; }
+  dialog { border: 1.5px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink); padding: 22px; max-width: 360px; }
+  dialog::backdrop { background: rgba(10, 15, 30, .55); }
+  .promo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .promo button { aspect-ratio: 1; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--paper); cursor: pointer; padding: 6px; }
+  .promo button:hover { border-color: var(--blue); }
+  .promo img { width: 100%; height: 100%; object-fit: contain; }
+  .toggle { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 500; }
+  .toggle input { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="R-Verse home"><span class="brand-mark" aria-hidden="true">R</span>R-Verse</a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="../pdfs.html">Notes</a><a href="../tools.html">Tools</a><a href="../games.html" aria-current="page">Games</a><a href="../donate.html">Support</a></nav>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="tool"><div class="wrap">
+  <p style="margin-bottom:10px"><a href="../games.html">All games</a></p>
+  <h1>Chess</h1>
+  <p class="lead muted" style="margin-bottom:22px;max-width:60ch">Drag a piece to move it. Play a friend on the same screen, or play the computer.</p>
+  <div class="chess-layout">
+    <div>
+      <div id="board" aria-label="Chess board"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="status" id="status" role="status" aria-live="polite">White to move</div>
+        <div class="settings">
+          <div><label for="mode">Opponent</label><select id="mode"><option value="cpu">Computer</option><option value="friend">Friend (same screen)</option></select></div>
+          <div id="sideBox"><label for="side">You play</label><select id="side"><option value="w">White</option><option value="b">Black</option><option value="r">Random</option></select></div>
+          <div id="levelBox"><label for="level">Level</label><select id="level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
+        </div>
+        <div class="row-actions">
+          <button class="btn" type="button" id="newGame">New game</button>
+          <button class="btn ghost" type="button" id="undo">Undo</button>
+          <button class="btn ghost" type="button" id="flip">Flip board</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="sound" checked> Move sound</label>
+        <div class="moves" id="moves" aria-label="Moves"></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+<dialog id="promo"><h3>Promote your pawn to</h3><div class="promo" id="promoBtns"></div></dialog>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; <span id="year">2026</span> R-Verse. Notes and tools by Rajendra.</div>
+    <nav aria-label="Footer"><a href="../pdfs.html">Notes</a><a href="../tools.html">Tools</a><a href="../games.html">Games</a><a href="../donate.html">Support</a><a href="https://github.com/Rajendra2056/Rajendra2056.github.io">Source on GitHub</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+<script src="../vendor/jquery.min.js"></script>
+<script src="js/chessboard-1.0.0.min.js"></script>
+<script src="js/chess.js"></script>
+<script>
+(function () {
+  var game = new Chess(), board, worker = null, thinking = false, pending = null, last = null;
+  var human = 'w';
+  var $s = function (id) { return document.getElementById(id); };
+  var tick = new Audio('audio.mp3');
+
+  function cpuMode() { return $s('mode').value === 'cpu'; }
+  function sync() { $s('sideBox').hidden = $s('levelBox').hidden = !cpuMode(); }
+
+  function startWorker() {
+    if (worker) return true;
+    try {
+      worker = new Worker('engine.js');
+      worker.onmessage = function (e) { setTimeout(function () { thinking = false; if (e.data) doMove(e.data); else update(); }, 300); };
+      worker.onerror = function () { thinking = false; worker = null; $s('status').textContent = 'The computer could not start. Switch to Friend mode, or reload the page.'; };
+      return true;
+    } catch (err) { $s('status').textContent = 'The computer opponent needs the page to be opened from the website, not from a file.'; return false; }
+  }
+
+  function clearHints() { $('#board .square-55d63').removeClass('hint'); }
+  function onDragStart(source, piece) {
+    if (game.game_over() || thinking) return false;
+    if ((game.turn() === 'w' && /^b/.test(piece)) || (game.turn() === 'b' && /^w/.test(piece))) return false;
+    if (cpuMode() && piece.charAt(0) !== human) return false;
+    game.moves({ square: source, verbose: true }).forEach(function (m) { $('#board .square-' + m.to).addClass('hint'); });
+  }
+  function onDrop(source, target) {
+    clearHints();
+    if (source === target) return;
+    var cands = game.moves({ square: source, verbose: true }).filter(function (m) { return m.to === target; });
+    if (!cands.length) return 'snapback';
+    if (cands[0].promotion) { pending = { from: source, to: target, color: game.turn() }; showPromo(); return 'snapback'; }
+    doMove({ from: source, to: target });
+  }
+  function onSnapEnd() { board.position(game.fen()); }
+
+  function showPromo() {
+    var box = $s('promoBtns'); box.innerHTML = '';
+    ['q', 'r', 'b', 'n'].forEach(function (p) {
+      var b = document.createElement('button'); b.type = 'button';
+      var names = { q: 'queen', r: 'rook', b: 'bishop', n: 'knight' };
+      b.setAttribute('aria-label', names[p]);
+      b.innerHTML = '<img alt="" src="img/chesspieces/wikipedia/' + pending.color + p.toUpperCase() + '.png">';
+      b.onclick = function () { $s('promo').close(); var m = pending; pending = null; doMove({ from: m.from, to: m.to, promotion: p }); };
+      box.appendChild(b);
+    });
+    $s('promo').showModal();
+  }
+  $s('promo').addEventListener('cancel', function () { pending = null; });
+
+  function doMove(m) {
+    var mv = game.move(m);
+    if (!mv) return;
+    last = mv;
+    if ($s('sound').checked) { try { tick.currentTime = 0; tick.play().catch(function () {}); } catch (e) {} }
+    board.position(game.fen());
+    update();
+    if (cpuMode() && !game.game_over() && game.turn() !== human) cpuMove();
+  }
+  function cpuMove() {
+    if (!startWorker()) return;
+    thinking = true; update();
+    worker.postMessage({ fen: game.fen(), level: $s('level').value });
+  }
+
+  function kingSquare(color) {
+    var b = game.board(), files = 'abcdefgh';
+    for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) { var s = b[r][c]; if (s && s.type === 'k' && s.color === color) return files[c] + (8 - r); }
+  }
+  function update() {
+    var t = game.turn() === 'w' ? 'White' : 'Black', msg;
+    if (game.in_checkmate()) msg = 'Checkmate. ' + (game.turn() === 'w' ? 'Black' : 'White') + ' wins.';
+    else if (game.in_stalemate()) msg = 'Draw by stalemate.';
+    else if (game.insufficient_material()) msg = 'Draw: not enough pieces to checkmate.';
+    else if (game.in_threefold_repetition()) msg = 'Draw by repeating the position three times.';
+    else if (game.in_draw()) msg = 'Draw by the fifty-move rule.';
+    else if (thinking) msg = 'Computer is thinking…';
+    else if (cpuMode()) msg = (game.turn() === human ? 'Your move' : 'Computer to move') + (game.in_check() ? '. Check!' : '');
+    else msg = t + ' to move' + (game.in_check() ? '. Check!' : '');
+    $s('status').textContent = msg;
+
+    $('#board .square-55d63').removeClass('last check');
+    if (last) { $('#board .square-' + last.from).addClass('last'); $('#board .square-' + last.to).addClass('last'); }
+    if (game.in_check()) $('#board .square-' + kingSquare(game.turn())).addClass('check');
+
+    var h = game.history(), out = '';
+    if (!h.length) out = '<span class="empty-note">Moves will appear here.</span>';
+    for (var i = 0; i < h.length; i += 2) out += '<span class="n">' + (i / 2 + 1) + '.</span><span>' + h[i] + '</span><span>' + (h[i + 1] || '') + '</span>';
+    var el = $s('moves'); el.innerHTML = out; el.scrollTop = el.scrollHeight;
+    $s('undo').disabled = thinking || !h.length;
+  }
+
+  function newGame() {
+    if (thinking && worker) { worker.terminate(); worker = null; thinking = false; }
+    game.reset(); last = null; pending = null;
+    var side = $s('side').value;
+    human = side === 'r' ? (Math.random() < .5 ? 'w' : 'b') : side;
+    board.orientation(cpuMode() && human === 'b' ? 'black' : 'white');
+    board.position('start', false);
+    update();
+    if (cpuMode() && human === 'b') cpuMove();
+  }
+  $s('newGame').addEventListener('click', newGame);
+  $s('mode').addEventListener('change', function () { sync(); newGame(); });
+  $s('side').addEventListener('change', newGame);
+  $s('level').addEventListener('change', function () { if (!game.history().length) return; });
+  $s('flip').addEventListener('click', function () { board.flip(); update(); });
+  $s('undo').addEventListener('click', function () {
+    if (thinking) return;
+    game.undo();
+    if (cpuMode() && game.turn() !== human && game.history().length) game.undo();
+    last = null; board.position(game.fen()); update();
+  });
+
+  board = Chessboard('board', { draggable: true, position: 'start', onDragStart: onDragStart, onDrop: onDrop, onSnapEnd: onSnapEnd, pieceTheme: 'img/chesspieces/wikipedia/{piece}.png' });
+  $(window).on('resize', function () { board.resize(); update(); });
+  sync(); update();
+  window.__rv = { game: game };
+})();
+</script>
+</body>
+</html>

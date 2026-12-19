@@ -1,363 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Binary Arithmetic Visualizer</title>
-<style>
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    max-width: 700px;
-    margin: auto;
-    padding: 20px;
-    background: #fafafa;
-  }
-  h1 {
-    text-align: center;
-    margin-bottom: 1rem;
-    color: #222;
-  }
-  label {
-    display: block;
-    margin: 10px 0 5px;
-    font-weight: 600;
-  }
-  input, select {
-    width: 100%;
-    padding: 8px 10px;
-    font-size: 16px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    box-sizing: border-box;
-  }
-  button {
-    margin-top: 15px;
-    padding: 12px 20px;
-    font-weight: 700;
-    font-size: 18px;
-    border: none;
-    border-radius: 8px;
-    background-color: #0077ff;
-    color: white;
-    cursor: pointer;
-    width: 100%;
-    transition: background-color 0.3s ease;
-  }
-  button:hover {
-    background-color: #005fcc;
-  }
-
-  .visual-steps {
-    margin-top: 20px;
-    background: #eef6ff;
-    border-radius: 12px;
-    padding: 15px;
-    min-height: 100px;
-  }
-
-  .bit-row {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 10px;
-  }
-  .bit-box {
-    width: 32px;
-    height: 32px;
-    margin: 0 4px;
-    line-height: 32px;
-    text-align: center;
-    font-weight: 700;
-    font-family: monospace;
-    border-radius: 6px;
-    border: 2px solid #0077ff;
-    background-color: #d0e4ff;
-    color: #004a99;
-    user-select: none;
-    position: relative;
-  }
-  .arrow {
-    position: relative;
-    margin: 0 6px;
-  }
-  .arrow::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    border: 8px solid transparent;
-    border-left-color: #0077ff;
-    transform: translateY(-50%);
-  }
-
-  .carry {
-    background-color: #ffd1d1;
-    border-color: #ff3b3b;
-    color: #a10000;
-  }
-  .borrow {
-    background-color: #fff0b3;
-    border-color: #d1ad00;
-    color: #996c00;
-  }
-  .result-bit {
-    background-color: #d1ffd1;
-    border-color: #3bff3b;
-    color: #007a00;
-  }
-
-  .step-label {
-    text-align: center;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-
-  #resultOutput {
-    margin-top: 20px;
-    font-size: 22px;
-    font-weight: 700;
-    text-align: center;
-    font-family: monospace;
-    color: #0077ff;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary calculator · R-Verse</title>
+  <meta name="description" content="Add, subtract, multiply and divide binary numbers and see each step of the working.">
+  <meta name="theme-color" content="#2447d6">
+  <script>try{var t=localStorage.getItem('rv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMCLT1ZWS7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMCLT1ZWS7');
+  </script>
+  
+  <link rel="icon" href="R.ico" sizes="any">
+  <link rel="icon" href="R.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  
 </head>
 <body>
-
-<h1>Binary Arithmetic Visualizer</h1>
-
-<label for="bin1">First binary number:</label>
-<input type="text" id="bin1" placeholder="e.g. 1011" />
-
-<label for="bin2">Second binary number:</label>
-<input type="text" id="bin2" placeholder="e.g. 1101" />
-
-<label for="operation">Select operation:</label>
-<select id="operation">
-  <option value="add">Add (+)</option>
-  <option value="subtract">Subtract (-)</option>
-  <option value="multiply">Multiply (×)</option>
-  <option value="divide">Divide (÷)</option>
-</select>
-
-<button onclick="performOperation()">Calculate</button>
-
-<div class="visual-steps" id="stepsContainer" style="display:none;"></div>
-<div id="resultOutput"></div>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="R-Verse home"><span class="brand-mark" aria-hidden="true">R</span>R-Verse</a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="pdfs.html">Notes</a><a href="tools.html" aria-current="page">Tools</a><a href="games.html">Games</a><a href="donate.html">Support</a></nav>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="tool"><div class="wrap">
+  <p style="margin-bottom:10px"><a href="tools.html">All tools</a></p>
+  <h1>Binary calculator</h1><p class="lead muted" style="margin-bottom:22px;max-width:60ch">Enter two binary numbers (up to 64 digits each). The working is shown bit by bit.</p>
+  <div class="panel">
+  <div class="split">
+    <div class="field"><label for="a">First number</label><input type="text" id="a" inputmode="numeric" placeholder="1011" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="b">Second number</label><input type="text" id="b" inputmode="numeric" placeholder="1101" autocomplete="off" spellcheck="false"></div>
+  </div>
+  <div class="field"><label for="op">Operation</label>
+    <select id="op"><option value="add">Add (+)</option><option value="sub">Subtract (−)</option><option value="mul">Multiply (×)</option><option value="div">Divide (÷)</option></select></div>
+  <div class="row-actions"><button class="btn" type="button" id="calc">Calculate</button></div>
+  <p class="error" id="err" role="alert"></p>
+  <div class="visual-steps" id="steps" hidden></div>
+  <div class="result-out" id="out" aria-live="polite"></div>
+</div>
+</div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; <span id="year">2026</span> R-Verse. Notes and tools by Rajendra.</div>
+    <nav aria-label="Footer"><a href="pdfs.html">Notes</a><a href="tools.html">Tools</a><a href="games.html">Games</a><a href="donate.html">Support</a><a href="https://github.com/Rajendra2056/Rajendra2056.github.io">Source on GitHub</a></nav>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
 <script>
-  function validateBinary(str) {
-    return /^[01]+$/.test(str);
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var steps=$('steps'),out=$('out'),err=$('err');
+  function bin(n){return n.toString(2)}
+  function pad(s,l){while(s.length<l)s='0'+s;return s}
+  function row(bits,label,type){
+    var d=document.createElement('div');
+    var l=document.createElement('div');l.className='step-label';l.textContent=label;d.appendChild(l);
+    var r=document.createElement('div');r.className='bit-row';
+    bits.split('').forEach(function(b){var x=document.createElement('div');x.className='bit-box'+(type?' '+type:'');x.textContent=b;r.appendChild(x)});
+    d.appendChild(r);steps.appendChild(d);
   }
+  function note(t){var p=document.createElement('div');p.className='step-label';p.textContent=t;steps.appendChild(p)}
+  function rule(){steps.appendChild(document.createElement('hr'))}
+  function result(text){out.textContent=text}
+  function fail(m){err.textContent=m;steps.hidden=true;out.textContent=''}
 
-  function padLeft(str, length, padChar = '0') {
-    return str.length >= length ? str : padChar.repeat(length - str.length) + str;
+  function add(A,B,a,b){
+    var W=Math.max(a.length,b.length)+1,x=pad(a,W),y=pad(b,W),carry=0,sum='',cin='';
+    for(var i=W-1;i>=0;i--){var t=+x[i]+ +y[i]+carry;cin=carry+cin;sum=(t%2)+sum;carry=t>>1}
+    row(cin,'Carry into each column','carry');row(x,'First number');row(y,'Second number');row(sum,'Sum','result-bit');
+    result(A+' + '+B+' = '+(A+B)+'  (decimal)    →    '+bin(A+B)+'  (binary)');
   }
-
-  // Create a bit row with optional classes for carry/borrow/result bits
-  function createBitRow(bits, label, type = '') {
-    const container = document.createElement('div');
-
-    const lbl = document.createElement('div');
-    lbl.className = 'step-label';
-    lbl.textContent = label;
-    container.appendChild(lbl);
-
-    const row = document.createElement('div');
-    row.className = 'bit-row';
-
-    bits.forEach((bit, i) => {
-      const box = document.createElement('div');
-      box.className = 'bit-box';
-      box.textContent = bit;
-      if (type === 'carry') box.classList.add('carry');
-      if (type === 'borrow') box.classList.add('borrow');
-      if (type === 'result') box.classList.add('result-bit');
-      row.appendChild(box);
-      if (i < bits.length -1) {
-        const arrow = document.createElement('div');
-        arrow.className = 'arrow';
-        row.appendChild(arrow);
-      }
-    });
-
-    container.appendChild(row);
-    return container;
+  function sub(A,B,a,b){
+    if(A<B){return fail('The first number must be greater than or equal to the second.')}
+    var W=Math.max(a.length,b.length),x=pad(a,W),y=pad(b,W),br=0,diff='',bin_='';
+    for(var i=W-1;i>=0;i--){var ai=+x[i],bi=+y[i]+br;bin_=br+bin_;if(ai<bi){ai+=2;br=1}else br=0;diff=(ai-bi)+diff}
+    row(bin_,'Borrow into each column','borrow');row(x,'First number');row(y,'Second number');row(diff,'Difference','result-bit');
+    result(A+' − '+B+' = '+(A-B)+'  (decimal)    →    '+bin(A-B)+'  (binary)');
   }
-
-  function performOperation() {
-    const bin1 = document.getElementById('bin1').value.trim();
-    const bin2 = document.getElementById('bin2').value.trim();
-    const op = document.getElementById('operation').value;
-    const stepsDiv = document.getElementById('stepsContainer');
-    const resultDiv = document.getElementById('resultOutput');
-    stepsDiv.innerHTML = '';
-    stepsDiv.style.display = 'none';
-    resultDiv.textContent = '';
-
-    if (!validateBinary(bin1) || !validateBinary(bin2)) {
-      alert('Please enter valid binary numbers (only 0 and 1).');
-      return;
+  function mul(A,B,a,b){
+    var P=A*B,pb=bin(P),W=pb.length,n=b.length,any=false;
+    for(var i=n-1;i>=0;i--){
+      var k=n-1-i;
+      if(b[i]==='1'){any=true;row(pad(a+'0'.repeat(k),W),'Partial product '+(k+1)+' (first number shifted left '+k+')')}
+      else row('0'.repeat(W),'Partial product '+(k+1)+' (bit is 0)');
     }
-
-    // Pad both numbers to equal length
-    const maxLen = Math.max(bin1.length, bin2.length);
-    const a = padLeft(bin1, maxLen);
-    const b = padLeft(bin2, maxLen);
-
-    if(op === 'add') {
-      binaryAdd(a, b, stepsDiv, resultDiv);
-    } else if(op === 'subtract') {
-      binarySubtract(a, b, stepsDiv, resultDiv);
-    } else if(op === 'multiply') {
-      binaryMultiply(bin1, bin2, stepsDiv, resultDiv);
-    } else if(op === 'divide') {
-      binaryDivide(bin1, bin2, stepsDiv, resultDiv);
-    }
+    row(pb.length<W?pad(pb,W):pb,'Total of the partial products','result-bit');
+    result(A+' × '+B+' = '+P+'  (decimal)    →    '+pb+'  (binary)');
   }
-
-  // Binary Addition
-  function binaryAdd(a, b, stepsDiv, resultDiv) {
-    let carry = 0;
-    let sumBits = [];
-    let carryBits = [];
-
-    for(let i = a.length -1; i >= 0; i--) {
-      const bitA = parseInt(a[i]);
-      const bitB = parseInt(b[i]);
-      const total = bitA + bitB + carry;
-      const sum = total % 2;
-      carry = Math.floor(total / 2);
-      sumBits.unshift(sum);
-      carryBits.unshift(carry);
+  function div(A,B,a,b){
+    if(B===0n)return fail('You cannot divide by zero.');
+    note('Long division, one bit at a time: bring down the next bit, then check whether the divisor fits.');
+    var rem=0n,q='',W=a.length;
+    for(var i=0;i<a.length;i++){
+      rem=(rem<<1n)|BigInt(a[i]);
+      var fits=rem>=B;
+      var line='Bring down '+a[i]+' → '+bin(rem)+(fits?' ≥ ':' < ')+b+' → quotient bit '+(fits?'1':'0');
+      if(fits)rem-=B;q+=fits?'1':'0';
+      if(i<64){var p=document.createElement('div');p.className='step-label';p.style.textAlign='left';p.style.fontFamily='ui-monospace,Menlo,Consolas,monospace';p.textContent=line+(fits?'   remainder '+bin(rem):'');steps.appendChild(p)}
     }
-    if (carry === 1) {
-      sumBits.unshift(1);
-      carryBits.unshift(0);
-    } else {
-      carryBits.unshift(0);
-    }
-
-    stepsDiv.appendChild(createBitRow(carryBits.map(String), 'Carry Bits', 'carry'));
-    stepsDiv.appendChild(createBitRow(a.split(''), 'First Number'));
-    stepsDiv.appendChild(createBitRow(b.split(''), 'Second Number'));
-    stepsDiv.appendChild(createBitRow(sumBits.map(String), 'Sum (Result)', 'result'));
-    stepsDiv.style.display = 'block';
-    resultDiv.textContent = `Result (Binary): ${sumBits.join('')}`;
+    rule();row(pad(bin(A),W),'Dividend');row(pad(b,W),'Divisor');row(pad(q.replace(/^0+(?=.)/,''),W),'Quotient','result-bit');
+    result('Quotient '+bin(A/B)+' (decimal '+(A/B)+'), remainder '+bin(rem)+' (decimal '+rem+')');
   }
-
-  // Binary Subtraction (a - b)
-  // Using borrow method, assumes a >= b, else shows error
-  function binarySubtract(a, b, stepsDiv, resultDiv) {
-    if (parseInt(a, 2) < parseInt(b, 2)) {
-      alert("Subtraction error: First number must be greater than or equal to second number.");
-      return;
-    }
-
-    let borrow = 0;
-    let diffBits = [];
-    let borrowBits = [];
-
-    for(let i = a.length -1; i >= 0; i--) {
-      let bitA = parseInt(a[i]);
-      let bitB = parseInt(b[i]) + borrow;
-
-      if(bitA < bitB) {
-        bitA += 2; // borrow from next bit
-        borrow = 1;
-      } else {
-        borrow = 0;
-      }
-      borrowBits.unshift(borrow);
-      diffBits.unshift(bitA - bitB);
-    }
-
-    // Last borrow bit doesn't matter here, so prepend 0 to align
-    borrowBits.unshift(0);
-
-    stepsDiv.appendChild(createBitRow(borrowBits.map(String), 'Borrow Bits', 'borrow'));
-    stepsDiv.appendChild(createBitRow(a.split(''), 'Minuend (First Number)'));
-    stepsDiv.appendChild(createBitRow(b.split(''), 'Subtrahend (Second Number)'));
-    stepsDiv.appendChild(createBitRow(diffBits.map(String), 'Difference (Result)', 'result'));
-    stepsDiv.style.display = 'block';
-    resultDiv.textContent = `Result (Binary): ${diffBits.join('')}`;
+  function run(){
+    err.textContent='';out.textContent='';
+    var a=$('a').value.trim(),b=$('b').value.trim(),op=$('op').value;
+    if(!a||!b)return fail('Enter both binary numbers.');
+    if(!/^[01]+$/.test(a)||!/^[01]+$/.test(b))return fail('Use only the digits 0 and 1.');
+    if(a.length>64||b.length>64)return fail('Use at most 64 digits in each number.');
+    steps.innerHTML='';steps.hidden=false;
+    var A=BigInt('0b'+a),B=BigInt('0b'+b);
+    ({add:add,sub:sub,mul:mul,div:div})[op](A,B,a,b);
   }
-
-  // Binary Multiplication
-  // Standard shift and add method with visuals for each partial product
-  function binaryMultiply(bin1, bin2, stepsDiv, resultDiv) {
-    let multiplicand = bin1;
-    let multiplier = bin2;
-    const n = multiplier.length;
-
-    let partials = [];
-    let partialValues = [];
-    for(let i = n - 1; i >= 0; i--) {
-      if(multiplier[i] === '1') {
-        let shifted = multiplicand + '0'.repeat(n - 1 - i);
-        partials.push(shifted);
-        partialValues.push(parseInt(shifted, 2));
-      } else {
-        let zeros = '0'.repeat(multiplicand.length + (n - 1 - i));
-        partials.push(zeros);
-        partialValues.push(0);
-      }
-    }
-
-    // Show partial products visually
-    partials.forEach((part, idx) => {
-      stepsDiv.appendChild(createBitRow(padLeft(part, Math.max(...partials.map(p=>p.length))).split(''), `Partial Product ${idx+1}`));
-    });
-
-    // Sum all partial products (decimal)
-    let sumDecimal = partialValues.reduce((a,b) => a+b, 0);
-    let sumBinary = sumDecimal.toString(2);
-
-    stepsDiv.appendChild(createBitRow(sumBinary.split(''), 'Final Product (Sum)', 'result'));
-    stepsDiv.style.display = 'block';
-    resultDiv.textContent = `Result (Binary): ${sumBinary}`;
-  }
-
-  // Binary Division (bin1 ÷ bin2)
-  // Uses repeated subtraction method and shows quotient and remainder
-  function binaryDivide(dividend, divisor, stepsDiv, resultDiv) {
-    let dividendDec = parseInt(dividend, 2);
-    let divisorDec = parseInt(divisor, 2);
-
-    if(divisorDec === 0) {
-      alert('Division error: divisor cannot be zero.');
-      return;
-    }
-    if(dividendDec < divisorDec) {
-      stepsDiv.appendChild(createBitRow(dividend.split(''), 'Dividend'));
-      stepsDiv.appendChild(createBitRow(divisor.split(''), 'Divisor'));
-      stepsDiv.style.display = 'block';
-      resultDiv.textContent = `Quotient: 0, Remainder: ${dividend}`;
-      return;
-    }
-
-    let quotientDec = 0;
-    let remainderDec = dividendDec;
-
-    let stepCount = 0;
-    while (remainderDec >= divisorDec) {
-      remainderDec -= divisorDec;
-      quotientDec++;
-      stepCount++;
-      stepsDiv.appendChild(document.createElement('hr'));
-      stepsDiv.appendChild(createBitRow(
-        padLeft((remainderDec).toString(2), dividend.length).split(''),
-        `Step ${stepCount} - Remainder after subtracting divisor`
-      ));
-    }
-
-    stepsDiv.appendChild(createBitRow(dividend.split(''), 'Dividend'));
-    stepsDiv.appendChild(createBitRow(divisor.split(''), 'Divisor'));
-    stepsDiv.style.display = 'block';
-
-    resultDiv.textContent = `Quotient (Binary): ${quotientDec.toString(2)} | Remainder (Binary): ${remainderDec.toString(2)}`;
-  }
-
+  $('calc').addEventListener('click',run);
+  ['a','b'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')run()})});
+  $('op').addEventListener('change',function(){if($('a').value&&$('b').value)run()});
+})();
 </script>
-
 </body>
 </html>

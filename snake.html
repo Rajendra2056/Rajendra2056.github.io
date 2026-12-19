@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snake Game</title>
+  <title>Snake · R-Verse</title>
   <style>
     body {
       margin: 0;
@@ -16,13 +16,18 @@
       font-family: Arial, sans-serif;
     }
     canvas {
+      width: min(92vw, 80vh);
+      height: auto;
+      touch-action: none;
       border: 2px solid #fff;
       background-color: #000;
       box-shadow: 0 0 10px #000;
     }
   </style>
+  <link rel="stylesheet" href="assets/game.css">
 </head>
 <body>
+  <a class="home-pill" href="index.html" aria-label="Back to R-Verse home">&larr; R-Verse</a>
   <canvas id="gameCanvas" width="400" height="400"></canvas>
 
   <script>
@@ -52,10 +57,15 @@
 
     // Generate a random food position on the grid
     function generateFood() {
-      return {
-        x: Math.floor(Math.random() * (canvasWidth / gridSize)) * gridSize,
-        y: Math.floor(Math.random() * (canvasHeight / gridSize)) * gridSize,
-      };
+      // Pick a free cell, so food never appears under the snake.
+      let spot;
+      do {
+        spot = {
+          x: Math.floor(Math.random() * (canvasWidth / gridSize)) * gridSize,
+          y: Math.floor(Math.random() * (canvasHeight / gridSize)) * gridSize,
+        };
+      } while (snake.some((s) => s.x === spot.x && s.y === spot.y));
+      return spot;
     }
 
     // Update the snake’s position
@@ -197,7 +207,9 @@
         ctx.font = "30px Arial";
         ctx.fillText("Snake Game", canvasWidth / 2, canvasHeight / 2 - 40);
         ctx.font = "20px Arial";
-        ctx.fillText("Press any key to start", canvasWidth / 2, canvasHeight / 2);
+        ctx.fillText("Press any key or tap to start", canvasWidth / 2, canvasHeight / 2);
+        ctx.font = "16px Arial";
+        ctx.fillText("Arrow keys, WASD or swipe to steer. P pauses.", canvasWidth / 2, canvasHeight / 2 + 30);
       } else if (gameState === "paused") {
         ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
         ctx.fillRect(0, 0, canvasWidth, canvasHeight);
@@ -217,7 +229,7 @@
         ctx.font = "20px Arial";
         ctx.fillText("Score: " + score, canvasWidth / 2, canvasHeight / 2);
         ctx.fillText("High Score: " + highScore, canvasWidth / 2, canvasHeight / 2 + 30);
-        ctx.fillText("Press any key to restart", canvasWidth / 2, canvasHeight / 2 + 60);
+        ctx.fillText("Press any key or tap to restart", canvasWidth / 2, canvasHeight / 2 + 60);
       }
     }
 
@@ -230,6 +242,7 @@
             gameState = "gameover";
             if (score > highScore) {
               highScore = score;
+              try { localStorage.setItem("rv-snake-high", String(highScore)); } catch (e) {}
             }
           }
           lastUpdateTime = currentTime;
@@ -239,35 +252,54 @@
       requestAnimationFrame(gameLoop);
     }
 
-    // Handle keyboard input for controlling the snake and changing game states
+    // Turn a key into a direction (arrow keys or WASD)
+    const KEYDIR = { arrowup: "UP", w: "UP", arrowdown: "DOWN", s: "DOWN", arrowleft: "LEFT", a: "LEFT", arrowright: "RIGHT", d: "RIGHT" };
+    const OPPOSITE = { UP: "DOWN", DOWN: "UP", LEFT: "RIGHT", RIGHT: "LEFT" };
+
+    function steer(dir) {
+      // Compare with the last queued direction so two quick turns cannot reverse the snake
+      const current = nextDirection || direction;
+      if (dir !== OPPOSITE[current]) nextDirection = dir;
+    }
+    function pressStart() {
+      if (gameState === "menu" || gameState === "gameover") { initGame(); return true; }
+      return false;
+    }
+
     document.addEventListener("keydown", (e) => {
-      if (gameState === "menu") {
-        // Any key starts the game
-        initGame();
-      } else if (gameState === "playing") {
-        if (e.key === "ArrowUp" && direction !== "DOWN") {
-          nextDirection = "UP";
-        } else if (e.key === "ArrowDown" && direction !== "UP") {
-          nextDirection = "DOWN";
-        } else if (e.key === "ArrowLeft" && direction !== "RIGHT") {
-          nextDirection = "LEFT";
-        } else if (e.key === "ArrowRight" && direction !== "LEFT") {
-          nextDirection = "RIGHT";
-        } else if (e.key.toLowerCase() === "p") {
-          gameState = "paused";
-        }
-      } else if (gameState === "paused") {
-        if (e.key.toLowerCase() === "p") {
-          gameState = "playing";
-        }
-      } else if (gameState === "gameover") {
-        // Any key restarts the game
-        initGame();
+      const key = e.key.toLowerCase();
+      if (key.startsWith("arrow") || key === " ") e.preventDefault();
+      if (pressStart()) return;
+      if (gameState === "playing") {
+        if (KEYDIR[key]) steer(KEYDIR[key]);
+        else if (key === "p") gameState = "paused";
+      } else if (gameState === "paused" && key === "p") {
+        gameState = "playing";
       }
     });
 
+    // Touch: tap to start, swipe to steer, tap while paused to resume
+    let touchStart = null;
+    canvas.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      const t = e.changedTouches[0];
+      touchStart = { x: t.clientX, y: t.clientY };
+      if (pressStart()) touchStart = null;
+      else if (gameState === "paused") { gameState = "playing"; touchStart = null; }
+    }, { passive: false });
+    canvas.addEventListener("touchmove", (e) => {
+      e.preventDefault();
+      if (!touchStart || gameState !== "playing") return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      steer(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "RIGHT" : "LEFT") : (dy > 0 ? "DOWN" : "UP"));
+      touchStart = { x: t.clientX, y: t.clientY };
+    }, { passive: false });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && gameState === "playing") gameState = "paused"; });
+
     // Initialize high score and start in menu state
-    highScore = 0;
+    try { highScore = parseInt(localStorage.getItem("rv-snake-high"), 10) || 0; } catch (e) { highScore = 0; }
     gameState = "menu";
     requestAnimationFrame(gameLoop);
   </script>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <!-- Disable zooming on mobile devices -->
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>2D Shooter with Fast Controls, Skill & High Scores</title>
+  <title>Ball blaster · R-Verse</title>
   <!-- Font Awesome CDN -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
   <style>
@@ -157,8 +157,10 @@
       pointer-events: auto;
     }
   </style>
+  <link rel="stylesheet" href="assets/game.css">
 </head>
 <body>
+  <a class="home-pill" href="index.html" aria-label="Back to R-Verse home">&larr; R-Verse</a>
   <!-- Stats Card -->
   <div id="statsCard">
     <div class="stat"><i class="fas fa-heart"></i> <span id="health">100</span></div>
@@ -197,6 +199,13 @@
   </div>
   
   <script>
+    // Some sound files are not uploaded yet; play() on a missing file must not throw.
+    (function () {
+      var orig = Audio.prototype.play;
+      Audio.prototype.play = function () {
+        try { var p = orig.call(this); if (p && p.catch) p.catch(function () {}); return p; } catch (e) {}
+      };
+    })();
     document.addEventListener('DOMContentLoaded', () => {
       // ----- Canvas Setup -----
       const canvas = document.getElementById('gameCanvas');

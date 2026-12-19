@@ -1,169 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CMCLT1ZWS7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-CMCLT1ZWS7');
-</script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stopwatch</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f5f5f5;
-        }
-
-        .stopwatch-container {
-            text-align: center;
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            width: 300px;
-        }
-
-        h1 {
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
-
-        .time {
-            font-size: 50px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            border-radius: 5px;
-            margin: 5px;
-            border: none;
-        }
-
-        .btn-start {
-            background-color: #4CAF50;
-            color: white;
-        }
-
-        .btn-pause {
-            background-color: #FFC107;
-            color: white;
-        }
-
-        .btn-reset {
-            background-color: #F44336;
-            color: white;
-        }
-
-        .btn-lap {
-            background-color: #2196F3;
-            color: white;
-        }
-
-        .lap-list {
-            margin-top: 20px;
-            list-style-type: none;
-            padding: 0;
-        }
-
-        .lap {
-            background-color: #e0e0e0;
-            padding: 5px;
-            border-radius: 5px;
-            margin: 5px 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stopwatch · R-Verse</title>
+  <meta name="description" content="A stopwatch with lap times, accurate to a hundredth of a second.">
+  <meta name="theme-color" content="#2447d6">
+  <script>try{var t=localStorage.getItem('rv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMCLT1ZWS7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CMCLT1ZWS7');
+  </script>
+  
+  <link rel="icon" href="R.ico" sizes="any">
+  <link rel="icon" href="R.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  
 </head>
 <body>
-
-    <div class="stopwatch-container">
-        <h1>Stopwatch</h1>
-        <div class="time" id="timeDisplay">00:00:00</div>
-        <button class="btn btn-start" id="startBtn" onclick="startTimer()">Start</button>
-        <button class="btn btn-pause" id="pauseBtn" onclick="pauseTimer()" disabled>Pause</button>
-        <button class="btn btn-reset" id="resetBtn" onclick="resetTimer()">Reset</button>
-        <button class="btn btn-lap" id="lapBtn" onclick="recordLap()" disabled>Lap</button>
-
-        <ul class="lap-list" id="lapList"></ul>
-    </div>
-
-    <script>
-        let timerInterval;
-        let elapsedTime = 0;
-        let isRunning = false;
-        let lapCount = 0;
-
-        const timeDisplay = document.getElementById('timeDisplay');
-        const startBtn = document.getElementById('startBtn');
-        const pauseBtn = document.getElementById('pauseBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const lapBtn = document.getElementById('lapBtn');
-        const lapList = document.getElementById('lapList');
-
-        function formatTime(time) {
-            const hours = Math.floor(time / 3600);
-            const minutes = Math.floor((time % 3600) / 60);
-            const seconds = time % 60;
-            return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-        }
-
-        function pad(number) {
-            return number < 10 ? `0${number}` : number;
-        }
-
-        function startTimer() {
-            if (!isRunning) {
-                isRunning = true;
-                timerInterval = setInterval(() => {
-                    elapsedTime++;
-                    timeDisplay.textContent = formatTime(elapsedTime);
-                }, 1000);
-                startBtn.disabled = true;
-                pauseBtn.disabled = false;
-                lapBtn.disabled = false;
-            }
-        }
-
-        function pauseTimer() {
-            clearInterval(timerInterval);
-            isRunning = false;
-            startBtn.disabled = false;
-            pauseBtn.disabled = true;
-        }
-
-        function resetTimer() {
-            clearInterval(timerInterval);
-            isRunning = false;
-            elapsedTime = 0;
-            timeDisplay.textContent = formatTime(elapsedTime);
-            lapList.innerHTML = '';
-            startBtn.disabled = false;
-            pauseBtn.disabled = true;
-            lapBtn.disabled = true;
-        }
-
-        function recordLap() {
-            lapCount++;
-            const lapTime = formatTime(elapsedTime);
-            const lapItem = document.createElement('li');
-            lapItem.textContent = `Lap ${lapCount}: ${lapTime}`;
-            lapItem.classList.add('lap');
-            lapList.appendChild(lapItem);
-        }
-    </script>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="R-Verse home"><span class="brand-mark" aria-hidden="true">R</span>R-Verse</a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="pdfs.html">Notes</a><a href="tools.html" aria-current="page">Tools</a><a href="games.html">Games</a><a href="donate.html">Support</a></nav>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="tool"><div class="wrap">
+  <p style="margin-bottom:10px"><a href="tools.html">All tools</a></p>
+  <h1>Stopwatch</h1><p class="lead muted" style="margin-bottom:22px;max-width:60ch">Start, pause and record laps. Keyboard: Space to start or pause, L for a lap, R to reset.</p>
+  <div class="wrap-narrow" style="margin:0"><div class="panel">
+  <div class="clock" id="clock" role="timer" aria-live="off">00:00<small>.00</small></div>
+  <div class="row-actions" style="justify-content:center;margin-top:0">
+    <button class="btn" type="button" id="go">Start</button>
+    <button class="btn ghost" type="button" id="lap" disabled>Lap</button>
+    <button class="btn ghost" type="button" id="reset" disabled>Reset</button>
+  </div>
+  <ul class="laps" id="laps" aria-label="Lap times"></ul>
+</div></div>
+</div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; <span id="year">2026</span> R-Verse. Notes and tools by Rajendra.</div>
+    <nav aria-label="Footer"><a href="pdfs.html">Notes</a><a href="tools.html">Tools</a><a href="games.html">Games</a><a href="donate.html">Support</a><a href="https://github.com/Rajendra2056/Rajendra2056.github.io">Source on GitHub</a></nav>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var clock=$('clock'),go=$('go'),lap=$('lap'),reset=$('reset'),laps=$('laps');
+  var running=false,startAt=0,base=0,raf=0,marks=[];
+  function p(n,l){n=String(n);while(n.length<(l||2))n='0'+n;return n}
+  function fmt(ms){var cs=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000)%60,h=Math.floor(ms/3600000);return (h?h+':'+p(m):p(m))+':'+p(s)+'<small>.'+p(cs)+'</small>'}
+  function plain(ms){return fmt(ms).replace(/<[^>]+>/g,'')}
+  function now(){return running?base+performance.now()-startAt:base}
+  function tick(){clock.innerHTML=fmt(now());raf=requestAnimationFrame(tick)}
+  function ui(){go.textContent=running?'Pause':(base?'Resume':'Start');lap.disabled=!running;reset.disabled=!base&&!running}
+  function toggle(){
+    if(running){base=now();running=false;cancelAnimationFrame(raf);clock.innerHTML=fmt(base)}
+    else{startAt=performance.now();running=true;tick()}
+    ui();
+  }
+  function doLap(){if(!running)return;marks.push(now());renderLaps()}
+  function doReset(){running=false;cancelAnimationFrame(raf);base=0;marks=[];clock.innerHTML=fmt(0);laps.innerHTML='';ui()}
+  function renderLaps(){
+    var splits=marks.map(function(t,i){return t-(i?marks[i-1]:0)});
+    var best=Math.min.apply(null,splits),worst=Math.max.apply(null,splits);
+    var html='<li class="head"><span>Lap</span><span>Lap time</span><span>Total</span></li>';
+    for(var i=marks.length-1;i>=0;i--){
+      var cls=marks.length>1?(splits[i]===best?'best':splits[i]===worst?'worst':''):'';
+      html+='<li class="'+cls+'"><span>'+(i+1)+'</span><span>'+plain(splits[i])+'</span><span>'+plain(marks[i])+'</span></li>';
+    }
+    laps.innerHTML=html;
+  }
+  go.addEventListener('click',toggle);lap.addEventListener('click',doLap);reset.addEventListener('click',doReset);
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.code==='Space'){e.preventDefault();toggle()}
+    else if(e.key==='l'||e.key==='L')doLap();
+    else if(e.key==='r'||e.key==='R')doReset();
+  });
+  ui();
+})();
+</script>
 </body>
 </html>

@@ -1,6 +1,0 @@
-file = open("my name.txt","w")
-print("Students record:")
-name = input("enter my name:")
-print(name)
-file = open("my name.txt","r")
-file.close()
